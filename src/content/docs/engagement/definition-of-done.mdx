@@ -1,0 +1,115 @@
+---
+title: "Engagement – Definition of Done"
+description: Binary checklist defining when an AI Platform on Azure engagement is complete and the customer can sign off hypercare.
+sidebar:
+  label: Definition of Done
+  order: 99
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+Two moments:
+
+1. **At engagement kick-off** — agree this checklist with the customer in
+   writing. It becomes the contract.
+2. **At hypercare exit** — walk through every line with the customer; sign and
+   archive.
+
+## The checklist
+
+### Platform
+
+- ⬜ Azure ML workspace deployed via IaC (Bicep / Terraform / ALZ)
+- ⬜ Azure AI Foundry hub + at least one project deployed via IaC
+- ⬜ Managed VNet enabled; private endpoints for workspace, storage, Key Vault,
+  ACR, AI Search
+- ⬜ Customer-managed keys configured for workspace + storage
+- ⬜ Entra ID-only identity; managed identities for all compute; no long-lived
+  secrets
+- ⬜ Audit diagnostic settings wired to Log Analytics + immutable storage
+- ⬜ Defender for Cloud coverage enabled
+
+### MLOps pipeline
+
+- ⬜ End-to-end pipeline (data → train → register → evaluate → deploy →
+  monitor) green in production
+- ⬜ Promotion gates enforced — no model promoted bypassing the registry
+- ⬜ Model card published per registered model
+- ⬜ Lineage: model → metrics → data version → git commit, fully traceable
+- ⬜ Retraining trigger configured (cadence + drift threshold)
+
+### Production model
+
+- ⬜ At least one model serving production traffic behind a monitored endpoint
+- ⬜ SLO documented and tracked
+- ⬜ Cost-per-call tracked and surfaced to the consuming business unit
+- ⬜ Blue/green or traffic-split deploy strategy in use
+- ⬜ Auto-rollback configured on health degradation
+
+### Responsible AI
+
+- ⬜ RAI Standard V2 review completed for each production use case
+- ⬜ Impact Assessment filed per production use case
+- ⬜ Content safety filters configured
+- ⬜ RAI scorecard published per production model
+- ⬜ Evaluation suite (incl. adversarial prompts where applicable) runs in CI
+
+### Operations
+
+- ⬜ Runbook published covering: endpoint health, retraining trigger, model
+  rollback, drift remediation, GPU quota request, PTU exhaustion
+- ⬜ On-call rotation includes ML/AI runbook scenarios
+- ⬜ Incident classification covers model-quality incidents
+- ⬜ Cost dashboard live; quarterly FinOps review scheduled
+
+### Knowledge transfer
+
+- ⬜ KT plan executed (sessions: AML SDK v2, MLOps walkthrough, RAI evaluation,
+  on-call playbook)
+- ⬜ Customer team can re-deploy the platform from scratch in a clean
+  subscription (drill performed)
+- ⬜ Customer team can run a model through the full pipeline (drill performed)
+
+### Hypercare
+
+- ⬜ 4-week hypercare period observed
+- ⬜ SLO met during hypercare
+- ⬜ No critical incidents open at hypercare exit
+- ⬜ Hypercare exit memo signed by customer sponsor
+
+### Audit evidence (if this engagement is also reference customer N for the audit)
+
+- ⬜ Anonymised evidence pack filed in
+  `Customer [A|B|C] / Module [A|B] / [Control]_[Doc]_v[N].pdf`
+- ⬜ Customer sign-off documented (signed acceptance or email)
+- ⬜ Project completed (gone live + sign-off) within the last 12 months from
+  expected audit date
+- ⬜ Linked from the relevant GitHub Issue in this repo
+
+## Step-by-step at hypercare exit
+
+<Steps>
+1. **Schedule a 60-min review** with the customer sponsor and operations lead.
+2. **Walk every line** in the checklist above. Mark `✅`, `🟡`, or `⬜`.
+3. **Any 🟡 or ⬜** → agree an action with owner + date, OR get explicit written
+   waiver from the sponsor.
+4. **Sign and archive** the completed checklist in the engagement folder.
+5. **Open an Innersource issue** for any pattern that would have made this
+   engagement smoother — tag `lesson-learned`.
+</Steps>
+
+<Aside type="caution">
+  If more than 3 items are `⬜` at planned hypercare exit, extend hypercare —
+  don't sign off and walk away. Most post-engagement escalations trace back to
+  premature handover.
+</Aside>
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Found a "Done" item that nobody actually verifies, or a missing item that
+  caused a customer escalation? Update the checklist and PR. Tag
+  `engagement-playbook`, `innersource`.
+</Aside>

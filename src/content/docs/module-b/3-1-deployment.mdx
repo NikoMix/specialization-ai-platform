@@ -1,0 +1,104 @@
+---
+title: "B.3.1 – Deployment"
+description: Evidence requirements for control B.3.1 – AI solution deployments in production including Azure AI Foundry for three customers.
+sidebar:
+  label: "3.1 Deployment"
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies the partner's **capability to implement AI solutions deployed in production environments**, based on customer-approved designs, for three (3) unique customers within the last twelve (12) months. **The deployment must include Azure AI Foundry** (including its components like Azure OpenAI Service and Agent Service). **Greenfield projects are accepted.**
+
+Documentation for each customer must cover the entire sequence of the project (from design to production deployment).
+
+**Typical questions:**
+- Show us the design-to-production journey for this customer's deployment.
+- Which Azure AI Foundry components were deployed and how were they integrated?
+- Walk us through the as-built documentation vs. the original design.
+
+---
+
+## Required Evidence Checklist
+
+For each of **three (3) unique customers**, provide documentation that **covers the entire sequence** (design → production deployment) and includes **at least two (2)** of the following:
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Signed SOW** for the project | PDF | ⬜ |
+| 2 | **Solution Design Document** for the project | PDF, Word | ⬜ |
+| 3 | **Project Plan + Migration / Deployment Sequence** | PDF, Excel, MS Project | ⬜ |
+| 4 | **Architecture Diagrams** | PDF, Visio, Draw.io | ⬜ |
+| 5 | **High-Level Design (HLD) + Low-Level Design (LLD)** | PDF, Word | ⬜ |
+| 6 | **As-built Documentation** | PDF | ⬜ |
+| 7 | Confirmation **Azure AI Foundry** was deployed (OpenAI / Agent Service / etc.) | Architecture, code, screenshot | ⬜ |
+| 8 | Completion within the **last 12 months** verifiable | Dated PDF | ⬜ |
+
+<Aside type="tip">
+  Azure AI Foundry inclusion is **mandatory** for B.3.1 — this was the V1.7 update (June 10, 2025) and remains in V1.8.1. A deployment that uses only Azure Machine Learning without any Foundry component does not satisfy this control. If you have prior projects without Foundry, retro-fit a Foundry component (e.g., model registry, evaluation, or Agent orchestration) or select different reference customers.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### "Cover the entire sequence" — what that means
+
+The auditor expects to see a clear thread from initial design to in-production state:
+
+| Stage | Sample artefacts |
+|---|---|
+| Discovery / Assessment | (Reused from B.1.1) |
+| Design | Solution Design Doc, HLD, LLD, Architecture Diagrams |
+| Build & Deploy | Project plan, migration/deployment sequence, IaC code |
+| Cutover | Signed SOWs, runbooks, cutover plan |
+| Run | As-built documentation, monitoring dashboards |
+
+You don't need all stages, but the two-or-more evidence artefacts you submit must collectively show the design-to-production journey.
+
+### Azure AI Foundry components
+
+Document explicitly which Foundry components were deployed for each customer:
+
+| Component | Evidence type |
+|---|---|
+| **Azure OpenAI Service** | Model deployment screenshot, evaluation reports, content-safety config |
+| **Azure AI Foundry Agent Service** | Agent definition (YAML/JSON), tool wiring, evaluation runs |
+| **Azure AI Foundry hub & project** | Hub/project provisioning IaC, governance config |
+| **Model evaluation in Foundry** | Evaluation dataset + scoring results |
+
+### Greenfield projects
+
+Greenfield AI deployments are explicitly accepted. State greenfield context in the as-built or project documentation.
+
+### Customer reuse from B.2.1 / B.1.1
+
+The same customers can be reused across B.1.1, B.2.1, B.3.1 — the customer evidence chain becomes coherent (assessment → design → deployment) and reduces total artefact prep effort.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Evidence artefact 1 | | ⬜ Not started | | |
+| Customer 1 — Evidence artefact 2 | | ⬜ Not started | | |
+| Customer 1 — Azure AI Foundry component evidence | | ⬜ Not started | | |
+| Customer 2 — Evidence artefact 1 | | ⬜ Not started | | |
+| Customer 2 — Evidence artefact 2 | | ⬜ Not started | | |
+| Customer 2 — Azure AI Foundry component evidence | | ⬜ Not started | | |
+| Customer 3 — Evidence artefact 1 | | ⬜ Not started | | |
+| Customer 3 — Evidence artefact 2 | | ⬜ Not started | | |
+| Customer 3 — Azure AI Foundry component evidence | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **No Azure AI Foundry component:** Hard fail under V1.8.1. Confirm Foundry is part of every customer's deployment evidence.
+- **Only one evidence artefact per customer:** Minimum of two required.
+- **Evidence artefacts don't show the design-to-production sequence:** Pick artefacts that together span design and deployment (e.g., HLD + as-built, or signed SOW + project plan).
+- **SOWs unsigned:** A signed SOW carries weight; an unsigned draft does not. If using SOW as an artefact, ensure it's signed.
+- **As-built doc reused as design doc:** Auditor probes whether the as-built reflects the deployed state vs. the original design — both should be available or referenced.

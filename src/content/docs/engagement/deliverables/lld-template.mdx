@@ -1,0 +1,158 @@
+---
+title: "Deliverable Template – Low-Level Design (LLD)"
+description: LLD template for AI Platform on Azure engagements covering AML workspace config, compute, network, IAM, pipeline YAML, endpoints, and monitoring.
+sidebar:
+  label: LLD Template
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## When to use this
+
+Drafted alongside the [HLD](../hld-template/) but completed during **build**.
+Owned by the platform / MLOps engineer. The LLD is the document the operations
+team uses to recreate the platform from scratch.
+
+## Template structure
+
+### 1. Document control
+
+Version, author, reviewer, approver, date.
+
+### 2. Reference to HLD
+
+Link + version pin to the HLD this LLD implements.
+
+### 3. Naming convention
+
+```
+{org}-{env}-{workload}-{component}-{instance}
+e.g. acme-prod-aip-aml-001
+```
+
+Plus tag schema: `env`, `workload`, `cost-center`, `use-case`, `owner`,
+`data-classification`.
+
+### 4. Resource group layout
+
+| RG name | Purpose | Region | Scope |
+|---|---|---|---|
+
+### 5. AML workspace configuration
+
+- SKU, region, managed VNet (yes/no, isolation level).
+- Storage account: name, ADLS Gen2 enabled, hierarchical namespace.
+- ACR: name, SKU, geo-replication.
+- Key Vault: name, soft-delete + purge protection ON.
+- App Insights + Log Analytics workspace IDs.
+- Customer-managed key reference.
+
+### 6. Compute targets
+
+| Name | Type | SKU | Min/max nodes | VNet | Purpose |
+|---|---|---|---|---|---|
+
+Include cold-start, idle-shutdown, and quota notes.
+
+### 7. Foundry hub & project configuration
+
+- Hub name, region.
+- Per-environment project naming.
+- Connected services (Storage, AI Search, OpenAI, ACR).
+- Content safety configuration.
+- Evaluation connections.
+
+### 8. Network topology
+
+- VNet name, address space, subnets.
+- Private endpoints inventory (one row per PE):
+
+  | Service | PE name | Subnet | DNS zone |
+  |---|---|---|---|
+
+- NSG rules.
+- Egress: Azure Firewall / FQDN allow-list / NAT Gateway.
+
+### 9. IAM (Entra ID + AML RBAC)
+
+- Entra ID groups: `aip-prod-ds`, `aip-prod-mlops`, `aip-prod-admin`,
+  `aip-prod-approver`, `aip-prod-consumer`.
+- Managed identities per compute target.
+- AML built-in role assignments + custom role JSON.
+- Federated credential for CI/CD identity:
+
+  ```bash
+  az identity federated-credential create \
+    --name github-aip-prod \
+    --identity-name mi-aip-prod-cicd \
+    --resource-group rg-aip-prod-identity \
+    --issuer https://token.actions.githubusercontent.com \
+    --subject "repo:{org}/{repo}:environment:prod" \
+    --audiences api://AzureADTokenExchange
+  ```
+
+### 10. MLOps pipeline YAML
+
+Embed the pipeline component skeleton from
+[Reference Architectures § 3](../../reference-architectures/#3-mlops-reference-pipeline).
+Then list per-pipeline:
+
+- Trigger source.
+- Required secrets (federated; no long-lived).
+- Compute target binding.
+- Promotion gate thresholds (metric → minimum value).
+
+### 11. Endpoint configuration
+
+For each managed online endpoint:
+
+| Property | Value |
+|---|---|
+| Endpoint name | |
+| Auth mode | `aml_token` / `key` |
+| Traffic split | blue:100 / green:0 (initial) |
+| Instance type | |
+| Min/max instances | |
+| Request timeout | |
+| Liveness/readiness probe | |
+| Diagnostics target | App Insights + Log Analytics |
+
+### 12. Monitoring & alerting
+
+- Diagnostic settings table (resource → log categories → destination).
+- KQL queries (drift detection, endpoint p95 latency, error budget burn,
+  cost-per-call).
+- Alert rules (name, condition, severity, action group).
+
+### 13. Backup & DR
+
+- AML workspace recovery plan.
+- ACR geo-replication or cross-region replication.
+- Storage redundancy choice.
+- Model artefact backup target.
+- DR test cadence.
+
+### 14. Cost controls
+
+- Auto-shutdown schedules per compute target.
+- Budgets + budget alerts per resource group.
+- Cost view layout (per use case).
+
+### 15. Bicep / Terraform module list
+
+- Module name → input → output → version.
+- Repo location.
+- Module ownership.
+
+### 16. Runbook references
+
+- Link to each runbook in [Runbook Template](../runbook-template/).
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Captured a configuration choice that surprised you (e.g. a default that
+  caused an incident)? Add it under the relevant section and PR. Tag
+  `template`, `innersource`.
+</Aside>

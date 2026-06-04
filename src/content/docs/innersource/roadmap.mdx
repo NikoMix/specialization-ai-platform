@@ -1,0 +1,92 @@
+---
+title: "Innersource – Roadmap & Backlog"
+description: Current quarterly roadmap and backlog for the AI Platform on Azure Specialization repo.
+sidebar:
+  label: Roadmap & Backlog
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## How this page works
+
+The roadmap is **driven by GitHub Issues** tagged `roadmap`. This page is a
+hand-curated narrative summary of where the practice is investing this
+quarter and next. Detailed line items live in Issues.
+
+To file something for the roadmap, open an issue with the `roadmap` label and
+add a `quarter:YYYY-Q[1-4]` label.
+
+## Current quarter — themes
+
+The exact line items rotate; the themes below are the durable investment
+areas for an AI Platform practice. Add or retire themes via PR + practice
+lead approval.
+
+### 1. Audit-checklist alignment
+
+- Keep Module A / Module B current with the published audit checklist
+  version (V1.8.1 active Jan 1 – Jun 30 2026; V1.9 PREVIEW available).
+- Run the bi-annual review the month each version goes live.
+
+### 2. Engagement playbook depth
+
+- Vertical hooks for offering one-pager (financial services, healthcare,
+  manufacturing, public sector).
+- Expand discovery workshop exercises with real-world prompts.
+- Add a *negotiation* deliverable template for fixed-bid vs T&M decisions.
+
+### 3. Reference architecture coverage
+
+- Multi-region active-active inference (PTU).
+- Agentic workflows on Foundry (multi-agent + orchestration).
+- Lakehouse + AI integration (Microsoft Fabric as the data plane).
+- Sovereign cloud reference (Azure for sovereign clouds).
+
+### 4. MLOps automation
+
+- Reusable GitHub Actions composite actions for AML CLI v2.
+- Bicep / Terraform modules for AML LZ + Foundry hub.
+- Foundry evaluation suite library (groundedness, safety, custom packs).
+
+### 5. Responsible AI
+
+- RAI Standard V2 review walkthrough video (KT-ready).
+- Per-vertical Impact Assessment exemplars (anonymised).
+- Evaluation harness with adversarial prompt library.
+
+### 6. Innersource health
+
+- Quarterly metrics: PRs, contributors, time-to-first-review, deprecated
+  page count.
+- Annual practice anniversary review.
+
+## Next quarter — candidates
+
+Track in GitHub Issues with label `quarter:next` until ratified. Candidates
+are promoted to *current quarter* at the practice quarterly planning meeting.
+
+## How priorities are set
+
+1. **Audit cycle pressure** wins automatically (Feb-Jun each cycle).
+2. **Post-engagement lessons** with ≥ 3 mentions → roadmap candidate.
+3. **Microsoft product launches** that change reference architectures →
+   roadmap candidate (architect TL evaluates within 2 weeks of GA).
+4. **Customer-reported gaps** during engagements → roadmap candidate.
+
+<Aside type="tip">
+  Hate the roadmap? Open a roadmap issue and PR a change to this page. The
+  goal is for *every* practitioner to feel ownership.
+</Aside>
+
+## Recently completed
+
+| Theme | What | When | Issue |
+|---|---|---|---|
+| Initial scaffold | Repo + audit content + engagement playbook + innersource | This cycle | — |
+
+(Add rows here as work lands.)
+
+## Archived / deprecated
+
+(Track per [Content Governance](../content-governance/) policy.)

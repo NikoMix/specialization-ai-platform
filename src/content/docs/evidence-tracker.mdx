@@ -1,0 +1,64 @@
+---
+title: Evidence Tracker
+description: Master tracker for all V1.8.1 controls — owners, status, due dates, and submission readiness.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">
+  This page is the single-page snapshot of audit-readiness across the engagement. Update the **Status** column as evidence is collected. The detailed evidence checklists live on each control's individual page under Module A / Module B.
+
+  **Status icons:** `⬜` Not started · `🟡` In progress · `✅` Complete · `🚫` Blocked
+</Aside>
+
+## Pre-Qualification gate
+
+| # | Item | Owner | Due | Status | Notes |
+|---|---|---|---|---|---|
+| P.1 | Active Solutions Partner for Data & AI (Azure) | | | ⬜ | Verify in Partner Center → Overview → Membership |
+| P.2 | ACR threshold met (AI services pillar) | | | ⬜ | Confirm threshold in Partner Center; data lags 2–4 weeks |
+| P.3 | Required certifications held by minimum unique individuals | | | ⬜ | Confirm certs & headcount from Partner Center |
+| P.4 | Customer diversity (DPOR / PAL / CSP) | | | ⬜ | Required for Module B (≥ 3 unique completed projects in last 12 months) |
+| P.5 | Module A waiver decision | | | ⬜ | Apply waiver if prior A+B Pass within 2 years, or AEMSP 3.A within 1 year |
+
+## Module A — Azure Essentials Cloud Foundation
+
+| Control | Title | Owner | Due | Status | Notes |
+|---|---|---|---|---|---|
+| [A.1.1](../module-a/1-1-cloud-ai-adoption-business-strategy/) | Cloud & AI Adoption Business Strategy | | | ⬜ | FinOps Review required; CASE assessment; 2 customers |
+| [A.1.2](../module-a/1-2-cloud-ai-adoption-plan/) | Cloud & AI Adoption Plan | | | ⬜ | Cost mgmt + DevOps capability report; 2 customers |
+| [A.2.1](../module-a/2-1-security-governance-tooling/) | Security & Governance Tooling | | | ⬜ | Defender for Cloud or 3P + Cloud Adoption Security Review; 2 customers |
+| [A.2.2](../module-a/2-2-well-architected-workloads/) | Well-Architected Workloads | | | ⬜ | WAR completed pre-deployment; 2 customers |
+| [A.3.1](../module-a/3-1-repeatable-deployment/) | Repeatable Deployment (ALZ) | | | ⬜ | Bicep / Terraform / ARM; ALZ Review for multi-region/zone redundancy; 2 customers |
+| [A.3.2](../module-a/3-2-plan-for-skilling/) | Plan for Skilling | | | ⬜ | TAGA report required for AI Platform; 2 customers |
+| [A.3.3](../module-a/3-3-operations-management-tooling/) | Operations Management Tooling | | | ⬜ | Azure Monitor / Automation / Backup; sanitised security-scan artefact; 2 customers |
+
+## Module B — AI Platform on Microsoft Azure workload
+
+| Control | Title | Owner | Due | Status | Notes |
+|---|---|---|---|---|---|
+| [B.1.1](../module-b/1-1-portfolio-assessment/) | Portfolio Assessment | | | ⬜ | 3 customers; ≥ 2 evidence artefacts each; greenfield accepted |
+| [B.2.1](../module-b/2-1-solution-design/) | Solution Design | | | ⬜ | 3 customers; RAI Standard V2 review + Impact Assessment; ≥ 2 design artefacts |
+| [B.2.2](../module-b/2-2-well-architected-review/) | Azure Well-Architected Review of AI Workloads | | | ⬜ | 3 workloads using Azure AI services; ≥ 2 pillars |
+| [B.2.3](../module-b/2-3-proof-of-concept-or-pilot/) | Proof of Concept or Pilot | | | ⬜ | 1 customer; must include an Azure AI service; ≥ 2 evidence artefacts |
+| [B.3.1](../module-b/3-1-deployment/) | Deployment | | | ⬜ | 3 customers; must include Azure AI Foundry (Azure OpenAI / Agent Service); ≥ 2 deployment artefacts |
+| [B.4.1](../module-b/4-1-service-validation-and-testing/) | Service Validation and Testing | | | ⬜ | 3 customers; WAR Operational Excellence pillar (or AI Assessment) post-deployment |
+| [B.4.2](../module-b/4-2-post-deployment-documentation/) | Post-deployment Documentation | | | ⬜ | 3 customers; SOPs + post-deployment artefacts |
+
+## Submission readiness gate
+
+Before scheduling the audit with ISSI, every checkbox below should be `✅`.
+
+| Check | Status |
+|---|---|
+| Every Module A and Module B control above is `✅` | ⬜ |
+| Evidence files named per convention `[ControlRef]_[DocumentType]_v[N].pdf` | ⬜ |
+| All evidence anonymised (customer names → "Customer A", "Customer B", "Customer C") | ⬜ |
+| Evidence package folder structure: `Module A/[control]/` and `Module B/[control]/` | ⬜ |
+| Evidence index spreadsheet maintained: control → file → version → date | ⬜ |
+| SMEs identified and confirmed available for the audit window | ⬜ |
+| One stakeholder familiar with the **entire** engagement confirmed for the full audit | ⬜ |
+| Live demo access verified (Azure portal, GitHub repos, monitoring dashboards) | ⬜ |
+| Sanitisation pass complete (no PII, no customer IP, no secrets) | ⬜ |

@@ -1,0 +1,135 @@
+---
+title: "Engagement – Discovery Workshop Kit"
+description: 2-day discovery workshop agenda, exercises, and facilitator notes specifically for AI Platform engagements (model lifecycle, MLOps, responsible AI).
+sidebar:
+  label: Discovery Workshop
+  order: 3
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## When to use this
+
+The first **on-site (or full-remote) working session** after the qualification
+questionnaire returns *Go*. Output feeds directly into the WAF Assessment,
+Reference Architecture selection, and HLD draft.
+
+## Inputs you need from the customer
+
+| # | Input | Source | Format |
+|---|---|---|---|
+| 1 | Workshop attendee list (mandatory roles below) | Customer sponsor | Email confirmation |
+| 2 | Read-only access to existing Azure subscriptions | Cloud admin | RBAC role assignment |
+| 3 | Sample of representative training/grounding data | Data lead | Subset (sanitised) |
+| 4 | Current architecture diagrams (if any) | Architecture | PDF / Visio |
+
+**Required customer roles in the room**: Executive sponsor (Day 1 AM only),
+Data/AI lead, Data engineering lead, Cloud platform lead, Security/Compliance,
+Application owner of at least one pilot use case.
+
+## Step-by-step
+
+<Steps>
+1. **Pre-work** (T-5 days): send pre-reads, confirm logistics, distribute the
+   data-readiness self-assessment, request architecture diagrams.
+2. **Day 1 AM — Business context**: outcomes, use case scoring, persona
+   inventory, success criteria.
+3. **Day 1 PM — Current state**: data estate walkthrough, existing models
+   inventory, MLOps maturity assessment.
+4. **Day 2 AM — Target state**: pillar-by-pillar future state, RAI risk
+   workshop, reference architecture selection.
+5. **Day 2 PM — Roadmap & decisions**: pilot scope selection, decision log
+   capture, next-steps agreement.
+6. **Post-workshop** (T+3 days): publish workshop output deck and confirm
+   pilot statement of work.
+</Steps>
+
+## Day 1 detail
+
+### Use case scoring exercise
+
+For each candidate use case, score 1-5 on:
+
+| Dimension | Question |
+|---|---|
+| Business value | How much does success move a named KPI? |
+| Data availability | Is the training/grounding data accessible & cleansed today? |
+| Model risk | If wrong, does the output cause material business harm? |
+| RAI risk | EU AI Act risk tier? Bias surface? Explainability need? |
+| Time to first value | Weeks until a measurable first result is realistic? |
+
+Score &le; 12 → not pilot material. Score 16+ → strong pilot candidate.
+
+### Model lifecycle current-state questions
+
+These are **specific to AI Platform** and distinguish this engagement from a
+generic Azure consult or an *AI Apps* engagement:
+
+1. **Experimentation** — Where do data scientists train today? Are experiments
+   tracked (MLflow, Weights & Biases, none)?
+2. **Reproducibility** — Can a model trained 6 months ago be re-built today
+   from the same data + code + dependencies?
+3. **Model registry** — Is there a single registry that lists every model
+   eligible for production?
+4. **Promotion gates** — What must be true before a model moves
+   dev → staging → prod?
+5. **Inference patterns** — Real-time, batch, streaming, embedded? What SLO
+   per pattern?
+6. **Monitoring** — Are data drift, model drift, prediction quality, and
+   business KPI tracked in production today?
+7. **Retraining** — Triggered how (cadence, drift threshold, business event)?
+8. **Foundation models** — Using Azure OpenAI, open-source via Foundry,
+   or fine-tuning? Have you sized PTU need?
+9. **Responsible AI** — Are RAI dashboards run today? Who signs off?
+10. **Cost model** — Is GPU/PTU spend allocated to a use case or to a shared
+    pool?
+
+## Day 2 detail
+
+### Target state by WAF pillar
+
+Walk each pillar using the [WAF Assessment](../waf-assessment/) template; capture
+gaps and target-state architecture decisions in the decision log.
+
+### RAI risk workshop
+
+For each pilot use case:
+
+1. Classify under the EU AI Act risk tiers (minimal / limited / high / unacceptable).
+2. Identify the responsible AI harms (allocation, quality of service, stereotyping,
+   denigration, over/under representation, denial of consequential service,
+   information harms, dignity harms).
+3. Decide mitigations: content safety filters, evaluation suite, human-in-the-loop,
+   transparency notices, opt-out paths.
+4. Define the RAI scorecard's pass criteria.
+
+### Pilot scope selection
+
+Use the [Definition of Done](../definition-of-done/) as the working contract.
+Pilot is the smallest end-to-end slice that exercises the full MLOps pipeline.
+
+## Output: customer-ready deliverable
+
+A **Discovery Workshop Output Deck** (PDF, 15-30 slides):
+
+- Outcomes & success criteria
+- Persona inventory
+- Use case shortlist with scores
+- Current-state architecture (1 slide)
+- Target-state architecture (1 slide)
+- WAF gap summary
+- RAI risk register (initial)
+- Pilot statement of work
+- Decision log + open questions
+
+Plus a **Decision Log** (Excel) with owner + due date per decision.
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Found a question or exercise that consistently surfaces critical insight?
+  Promote it from a slide footnote into the main flow and PR
+  `src/content/docs/engagement/discovery-workshop.mdx`. Tag
+  `engagement-playbook`, `innersource`. Cross-reference any related
+  `lesson-learned` issue.
+</Aside>

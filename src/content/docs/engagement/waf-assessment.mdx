@@ -1,0 +1,119 @@
+---
+title: "Engagement – Well-Architected Framework Assessment"
+description: WAF assessment template tailored to AI / ML platform workloads, with explicit emphasis on Reliability, Security, and Performance Efficiency.
+sidebar:
+  label: WAF Assessment
+  order: 4
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## When to use this
+
+Run during **solution design** (post-discovery, pre-build). The output feeds the
+HLD and is also reused as audit evidence for [A.2.2](../../module-a/2-2-well-architected-workloads/)
+(pre-deployment WAR), [B.2.2](../../module-b/2-2-well-architected-review/) (workload
+WAR), and [B.4.1](../../module-b/4-1-service-validation-and-testing/) (post-deployment
+WAR — Operational Excellence pillar).
+
+<Aside type="caution">
+  **Don't reuse the same WAR document for A.2.2 and B.4.1.** A.2.2 is
+  *pre-deployment* and covers methodology adoption. B.4.1 requires a
+  *post-deployment* WAR explicitly on Operational Excellence. Run them
+  separately, on different dates.
+</Aside>
+
+## Inputs you need from the customer
+
+| # | Input | Source | Format |
+|---|---|---|---|
+| 1 | Workload scope (which use cases + which Azure services) | Architecture | Statement |
+| 2 | Existing diagrams + IaC | Platform lead | Bicep / Terraform / Visio |
+| 3 | SLO / SLA targets per inference pattern | Application owner | Statement |
+| 4 | Compliance scope (regulatory regimes) | Compliance | Statement |
+
+## Step-by-step
+
+<Steps>
+1. **Choose tooling**: prefer the **Azure Well-Architected AI Workload Assessment**
+   (surfaces AI-relevant pillar guidance over generic WAR).
+2. **Run pillar-by-pillar** with the right people in the room per pillar.
+3. **Capture findings** in the standard WAR export (Excel + PDF).
+4. **Convert findings to a prioritised backlog** with owner + target completion.
+5. **Replay key findings to executive sponsor** within 5 business days.
+</Steps>
+
+## Pillar emphasis for AI Platform workloads
+
+The three pillars below carry the **highest weight** for an AI Platform engagement.
+The other two (Cost Optimisation, Operational Excellence) follow the standard WAF
+playbook but with AI-specific addenda noted below.
+
+### Reliability
+
+| Question | What good looks like |
+|---|---|
+| What is the SLO for each inference endpoint? | Documented, with budget, alerting on burn rate |
+| Multi-region for PTU-based foundation models? | Active-active across 2+ regions for critical paths; failover tested |
+| Endpoint blue/green deploys? | Traffic split via AML managed endpoints; auto-rollback on health degradation |
+| Training pipeline idempotent? | Can re-run a failed pipeline run; intermediate artefacts cached |
+| Model registry as source of truth? | Promotion never bypasses the registry |
+| Disaster recovery for AML workspace + ACR? | Documented RTO/RPO; tested |
+| Quota / PTU exhaustion runbook? | Documented escalation, fallback to standard tier or alternate region |
+
+### Security
+
+| Question | What good looks like |
+|---|---|
+| Managed VNet / private endpoints for AML & Foundry? | Yes; no public ingress for workspace or storage |
+| Customer-managed keys (CMK) for data + model artefacts? | Configured at workspace creation; key rotation runbook |
+| Identity: AML, Foundry, Storage, Key Vault | Entra ID only; managed identities for compute; no shared keys |
+| Network egress controls | NSG / Azure Firewall / FQDN allow-list for outbound model downloads |
+| Prompt injection / content safety | Content safety filters configured; jailbreak detection on; eval suite includes adversarial prompts |
+| Data exfiltration controls | Private endpoints + restricted outbound; DLP labels on training datasets |
+| Secrets in pipelines | Federated credentials / OIDC, never long-lived secrets |
+| RBAC for model registry | Separate publisher / approver / consumer roles |
+| Audit logging | Diagnostic settings to Log Analytics + immutable storage |
+| Supply chain — model provenance | Models scanned, source documented, hash recorded in registry |
+
+### Performance Efficiency
+
+| Question | What good looks like |
+|---|---|
+| GPU SKU sized for the workload? | Right-sized based on profiling; not defaulted to a marketing SKU |
+| Autoscale configured for managed endpoints? | Min/max instances based on traffic profile; cold-start budgeted |
+| Batching vs real-time | Real-time only where SLO demands; batch otherwise |
+| Caching layer for repeated queries? | Embeddings cached; common completions cached where deterministic |
+| PTU sizing data-driven? | Sized from token-throughput profiling, not guesswork |
+| Concurrent request limits per endpoint | Documented and load-tested |
+| Cost-per-call tracked? | Per use case, surfaced to business unit |
+
+### Cost Optimisation (AI addenda)
+
+- GPU compute auto-shutdown on idle
+- Spot/low-priority compute for training where checkpointing is in place
+- PTU vs standard tradeoff modelled per use case
+- FinOps tagging from day 0 (use-case, BU, env, owner)
+- Reserved capacity reviewed quarterly
+
+### Operational Excellence (AI addenda)
+
+- Drift detection (data + concept) running in production
+- Retraining trigger automated (cadence, drift threshold, or business event)
+- Model card published per registered model
+- RAI scorecard published per production model
+- On-call rotation includes ML/AI runbook scenarios
+- Incident classification includes model-quality incidents (not just availability)
+
+## Output: customer-ready deliverable
+
+- **WAR export PDF + Excel** (the assessment tool's native export)
+- **Findings backlog** (Azure DevOps / GitHub Issues) with owner + target date
+- **Executive replay deck** (1 page per pillar + top-5 prioritised actions)
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Found an AI-specific question that the standard WAF tooling misses? Add it to
+  the pillar tables above and PR. Tag `engagement-playbook`, `innersource`.
+</Aside>

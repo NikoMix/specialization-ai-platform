@@ -1,0 +1,125 @@
+---
+title: "Engagement – MAP & Assessment Platform Inputs"
+description: Microsoft Assessment Platform and Cloud Adoption Strategy inputs to gather for AI Platform engagements (data estate, AI maturity, FinOps).
+sidebar:
+  label: MAP / Assessments
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+In **parallel with the Discovery Workshop**. The assessments take 2-4 weeks of
+elapsed time and feed into the HLD, WAR findings, and the customer-facing
+business case.
+
+## Inputs you need from the customer
+
+| # | Input | Source | Format |
+|---|---|---|---|
+| 1 | Azure tenant + subscription IDs in scope | Cloud admin | List |
+| 2 | Read-only Reader role across in-scope subs | Cloud admin | RBAC role |
+| 3 | Strategy interviewees (exec + tech leads) | Customer sponsor | Calendar |
+| 4 | Existing assessments to avoid duplication | Customer | Links / PDFs |
+
+## Assessments to run
+
+### 1. Cloud Adoption Strategy Assessment
+
+**Purpose**: surface business motivations and adoption maturity. Outputs feed
+the offering pitch and the qualification follow-up.
+
+**How**: workshop-driven, 90-min facilitated, exported to PDF report.
+
+**AI Platform framing**: explicitly probe AI ambition, data-strategy maturity,
+RAI policy presence, and platform vs application investment balance.
+
+### 2. AI Maturity Assessment
+
+**Purpose**: score the customer's AI maturity across data, talent, model
+lifecycle, governance, and adoption.
+
+**How**: 60-min interview per workstream + 1 questionnaire per persona; report
+exported.
+
+**AI Platform framing**: emphasise *platform* maturity (reproducibility,
+registry, promotion gates, monitoring) — not just model count.
+
+### 3. Microsoft Assessment Platform (MAP) — relevant inputs
+
+| Input | Source | Use |
+|---|---|---|
+| Azure consumption history (90 days) | Partner Center → Insights → Azure Revenue | Right-sizing baseline, FinOps starting point |
+| Existing AI / ML resource inventory | Azure Resource Graph queries | Current-state diagram inputs |
+| Identity & network posture (Defender for Cloud) | Defender for Cloud secure score export | Security pillar baseline |
+| Existing policy assignments (Azure Policy) | Azure Policy export | Governance starting point |
+
+### 4. Well-Architected Assessment
+
+Run during solution design — covered in [WAF Assessment](../waf-assessment/).
+
+### 5. FinOps Review
+
+**Purpose**: required for [A.1.1](../../module-a/1-1-cloud-ai-adoption-business-strategy/);
+also feeds the cost model in the HLD.
+
+**How**: use the standard Azure FinOps Review tool; export the report.
+
+**AI Platform framing**: specifically model **GPU compute spend**, **PTU
+commitments**, **inference cost-per-call**, and **storage egress for training
+data**. These are the cost lines that typically dominate AI Platform workloads.
+
+### 6. Technical Assessment for Generative AI in Azure (TAGA)
+
+**Purpose**: required for [A.3.2](../../module-a/3-2-plan-for-skilling/) (AI
+Platform specialty).
+
+**How**: run per customer; output is the TAGA report.
+
+**AI Platform framing**: this is the AI-specific skilling assessment — it
+identifies skilling gaps on the customer's team that the engagement's KT plan
+must close.
+
+### 7. RAI / Impact Assessment
+
+**Purpose**: required for [B.2.1](../../module-b/2-1-solution-design/) — RAI
+Standard V2 review and Impact Assessment.
+
+**How**: use the published Microsoft Responsible AI Impact Assessment template;
+complete per pilot use case.
+
+## Step-by-step
+
+<Steps>
+1. **Schedule assessments at the discovery workshop** so customers see them as
+   part of the engagement, not extra ask.
+2. **Run assessments in parallel** with solution design — do not block the HLD.
+3. **Roll all findings into the HLD's *Current State* and *Risks & Mitigations*
+   sections** rather than letting the reports sit standalone.
+4. **Hand all assessment exports** to the customer at engagement close as
+   reference material for ongoing FinOps and governance reviews.
+</Steps>
+
+## Output: customer-ready deliverable
+
+A bundled **Assessments Folder** in the customer's secure document store:
+
+```
+/Assessments
+  /CloudAdoptionStrategy   — workshop deck + report
+  /AIMaturity              — scored report
+  /FinOps                  — export + summary memo
+  /WAR                     — export + executive replay
+  /TAGA                    — report per customer (audit evidence)
+  /RAI-ImpactAssessment    — per pilot use case (audit evidence)
+  /MAP-RAW                 — Azure Resource Graph + Defender exports
+```
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Built a reusable Azure Resource Graph query that surfaces AI/ML resources
+  cleanly? Add it to the MAP section above and PR. Tag `engagement-playbook`,
+  `innersource`.
+</Aside>

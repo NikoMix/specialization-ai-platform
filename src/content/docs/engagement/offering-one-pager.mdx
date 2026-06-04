@@ -1,0 +1,68 @@
+---
+title: "Engagement – Offering One-Pager"
+description: Customer-facing one-pager describing the productised AI Platform on Microsoft Azure offering.
+sidebar:
+  label: Offering One-Pager
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+Hand this to a prospective customer at the **first executive conversation**, the
+moment after they confirm AI/ML is on the strategic roadmap and before any
+discovery workshop is scheduled. It frames a **production-grade AI/ML platform**
+engagement (not application-building — that is the sister *AI Apps* offering).
+
+## Inputs you need from the customer
+
+| # | Input | Source | Format |
+|---|---|---|---|
+| 1 | Strategic AI ambition (1-3 use cases) | Exec interview | Bullet list |
+| 2 | Existing Azure footprint & subscription model | CSP / EA admin | Screenshot or export |
+| 3 | Data residency / regulatory constraints | Compliance lead | Statement |
+| 4 | Current MLOps maturity (none / ad-hoc / pipelines / platform) | Data/AI lead | Self-assessment |
+
+## Step-by-step
+
+<Steps>
+1. **Pre-meeting prep**: skim the customer's public AI announcements, recent
+   funding, and any prior Azure consumption you can see in Partner Center.
+2. **Open with outcomes, not features**: lead with the four commitments below.
+3. **Sketch the engagement phases on a whiteboard** using the 5-phase model
+   (Discovery → Design → Pilot → Rollout → Hypercare).
+4. **Confirm next step**: book the 2-day Discovery Workshop.
+</Steps>
+
+## Output: customer-ready deliverable
+
+A **2-page PDF** (`offering-ai-platform-on-azure_v{N}.pdf`) containing:
+
+- **Outcome commitments** (the four below)
+- **Phased delivery model** with indicative durations
+- **What the customer's team gets at the end** (LZ in production, MLOps pipeline,
+  RAI scorecard, ≥1 model serving real traffic, runbook + KT)
+- **Investment range** with assumptions, not a fixed quote
+- **Two customer references** (anonymised) with measurable outcomes
+
+### The four outcome commitments
+
+1. **Azure AI Foundry / Azure ML landing zone** in production, secured to your
+   network policy, with private endpoints and customer-managed keys.
+2. **MLOps pipeline** (data → train → register → evaluate → deploy → monitor)
+   running end-to-end on GitHub Actions or Azure DevOps using AML CLI v2.
+3. **Responsible AI sign-off** on at least one production use case (RAI
+   scorecard published, content safety configured, evaluation pipeline live).
+4. **At least one model serving production traffic** behind a monitored endpoint
+   with SLO + cost-per-call tracked.
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Refined the pitch with a new vertical hook (financial services, healthcare,
+  manufacturing, public sector)? Open a PR against
+  `src/content/docs/engagement/offering-one-pager.mdx` adding the variant
+  beneath a `## Vertical hooks` heading. Tag the PR `innersource`,
+  `engagement-playbook`.
+</Aside>

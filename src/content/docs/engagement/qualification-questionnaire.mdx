@@ -1,0 +1,104 @@
+---
+title: "Engagement – Customer Qualification Questionnaire"
+description: Structured questionnaire to qualify (or disqualify) a customer for an AI Platform on Azure engagement before discovery.
+sidebar:
+  label: Qualification Questionnaire
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+Send (or run live) **between the executive intro and the Discovery Workshop**.
+Goal: confirm the engagement is a fit, surface blockers early, and pre-load the
+workshop agenda with relevant material. Stop and re-scope if any *red flag* is
+hit.
+
+## Inputs you need from the customer
+
+| # | Input | Source | Format |
+|---|---|---|---|
+| 1 | Completed questionnaire | Customer Data/AI lead | Written or live interview |
+| 2 | Azure subscription IDs in scope | Cloud admin | List |
+| 3 | Any existing model inventory | ML / data science team | Spreadsheet |
+
+## Step-by-step
+
+<Steps>
+1. **Send the questionnaire** at least 5 business days before discovery.
+2. **Review answers** in a 30-min internal pre-call; flag red flags.
+3. **Hold a 60-min clarification call** with the customer to fill gaps.
+4. **Decide go / no-go / re-scope** and confirm in writing.
+</Steps>
+
+## The questionnaire
+
+### Section 1 — Strategic intent
+
+1. What 1-3 AI/ML use cases will run on this platform in the first 12 months?
+2. Which business KPI does each use case move?
+3. Who is the executive sponsor and what is their commitment level?
+
+### Section 2 — Data readiness
+
+4. Where does the training/grounding data live today (ADLS Gen2, Fabric,
+   on-prem, third-party SaaS, …)?
+5. Is the data classified? Any PII, PHI, PCI, export-controlled, or
+   sovereignty-restricted content?
+6. Has a data-quality assessment been done? If yes, share it.
+7. Do you have labelled data for any supervised use case?
+
+### Section 3 — Existing models & tooling
+
+8. Do you have models in production today? On what platform?
+9. Which experimentation tools do data scientists use today (notebooks,
+   Databricks, AML Studio, local, …)?
+10. Is there an existing MLOps pipeline, however informal? Who runs it?
+11. Have you procured Azure OpenAI PTU or are you using standard?
+
+### Section 4 — Operating model
+
+12. Will the customer team operate the platform after handover, or does
+    managed-service follow this engagement?
+13. Who is the on-call rotation? Is there a 24x7 expectation for inference
+    endpoints?
+14. How are GPU and PTU costs allocated to business units today?
+
+### Section 5 — Compliance & responsible AI
+
+15. Is there a Responsible AI / AI ethics policy? Share it.
+16. Which regulatory regimes apply (EU AI Act, GDPR, HIPAA, FedRAMP, DORA, …)?
+17. Has a use case been classified as high-risk under the EU AI Act?
+18. Who signs off on RAI scorecards?
+
+### Section 6 — Constraints
+
+19. Network topology: hub-spoke, isolated VNet, allowed PaaS exposure?
+20. Identity: Entra ID tenant model, B2B partners, conditional access?
+21. Region constraints?
+22. Decision-making timeline & budget cycle?
+
+## Red flags (stop and re-scope)
+
+| Red flag | Why it stops the engagement | Re-scope option |
+|---|---|---|
+| No executive sponsor | Hypercare exit will be informal; no funding renewal | Convert to discovery-only paid workshop until sponsor identified |
+| Data is &lt; 30% available / cleansed | Pilot cannot reach production | Add data-engineering pre-engagement |
+| No Responsible AI policy and a high-risk use case | RAI sign-off path unclear | Add governance workstream or pivot to a lower-risk first use case |
+| Existing models locked into a non-Azure platform with no migration intent | No Azure consumption growth → doesn't satisfy ACR | Reframe as advisory or change use case |
+| Hard 4-week deadline for production | Cannot complete MLOps + RAI cycle | Negotiate phased delivery or decline |
+
+## Output: customer-ready deliverable
+
+A **completed questionnaire (PDF)** filed in the engagement folder with a
+**Qualification Decision Note** at the front: *Go / Conditional Go / No-go*,
+with explicit conditions or rationale.
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Discovered a missing question that would have changed the engagement outcome?
+  Add it to the questionnaire and open a PR tagged `innersource`,
+  `engagement-playbook`. Reference the lesson learned issue if applicable.
+</Aside>

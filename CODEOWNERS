@@ -1,0 +1,38 @@
+# Code owners for `specialization-ai-platform`
+#
+# These are the default reviewers required on every PR touching the
+# corresponding path. Replace the @owner placeholders with named individuals
+# (not aliases) when your practice team is in place; rotate annually.
+
+# Default — practice lead
+* @PRACTICE_LEAD
+
+# Audit checklist content
+/src/content/docs/module-a/   @AUDIT_OWNER
+/src/content/docs/module-b/   @AUDIT_OWNER
+/src/content/docs/requirements.mdx   @AUDIT_OWNER
+/src/content/docs/audit-process.mdx  @AUDIT_OWNER
+/.github/scripts/create-issues.sh    @AUDIT_OWNER
+/.github/workflows/create-issues.yml @AUDIT_OWNER
+
+# Engagement playbook
+/src/content/docs/engagement/   @PRACTICE_LEAD
+
+# Reference architectures
+/src/content/docs/engagement/reference-architectures.mdx   @ARCHITECT_TL
+
+# Innersource governance
+/src/content/docs/innersource/  @COMMUNITY_MANAGER
+/CONTRIBUTING.md                @COMMUNITY_MANAGER
+/CODEOWNERS                     @COMMUNITY_MANAGER
+/.github/ISSUE_TEMPLATE/        @COMMUNITY_MANAGER
+/.github/PULL_REQUEST_TEMPLATE.md @COMMUNITY_MANAGER
+
+# Engagement Agent + MDX rules
+/.github/agents/                @ENGAGEMENT_AGENT_MAINTAINER
+/.github/memories/              @COMMUNITY_MANAGER
+
+# Build / deploy / DevX
+/.github/workflows/deploy.yml   @PLATFORM_DEVX
+/astro.config.mjs               @PLATFORM_DEVX
+/package.json                   @PLATFORM_DEVX

@@ -1,0 +1,128 @@
+---
+title: "B.1.1 – Portfolio Assessment"
+description: Evidence requirements for control B.1.1 – consistent approach for assessing customer requirements for AI solutions across three customers.
+sidebar:
+  label: "1.1 Portfolio Assessment"
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies that you have a **consistent approach for assessing customer requirements for AI solutions** — pre-deployment planning and sizing performed across three (3) unique customers within the last twelve (12) months. **Greenfield projects are accepted.** The assessment must cover requirements analysis, business need identification, Azure AI solution identification, data needs, and security/compliance needs.
+
+**Typical questions:**
+- Walk us through the assessment artefacts you produced for these three customers.
+- How did you decide AI was the right resolution path (vs. rules-based) for each challenge?
+- Show how you identified the data sources, classifications, and consumers.
+- For the AI-Powered Apps specialty: how did you size and price the Azure AI Search or Azure OpenAI solution?
+
+---
+
+## Required Evidence Checklist
+
+For each of **three (3) unique customers**, provide a **minimum of two (2) evidence artefacts** from the accepted documentation list. The assessment must cover:
+
+| Area | Required Coverage | Status |
+|---|---|---|
+| **Requirements analysis** — is AI vs. rules suitable? sufficient features and weak certainty? | Documented per customer | ⬜ |
+| **Business needs** — pain points, expected ROI, end-user needs | Documented per customer | ⬜ |
+| **Business needs** — product fit & gaps | Documented per customer | ⬜ |
+| **Business needs** — data governance & compliance | Documented per customer | ⬜ |
+| **Business needs** — security & budget | Documented per customer | ⬜ |
+| **Business needs** — ethics, responsible use, AI requirements | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — primary AI use cases | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — current infra or greenfield physical infra | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — logical architecture & requirements | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — data storage needs (volume, type, location, current vs. future state) | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — AI Ops process & KPIs (data drift, audit, etc.) | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — AI model requirements & success metrics | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — performance & data requirements | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — user roles, security, data access | Documented per customer | ⬜ |
+| **Azure AI Solution Identification** — existing infra/networking connecting to Azure | Documented per customer | ⬜ |
+| **Data needs** — classification & risk; masking techniques (if applicable) | Documented per customer | ⬜ |
+| **Data needs** — sources (on-prem, AWS, GCP) and destination (Azure storage) | Documented per customer | ⬜ |
+| **Data needs** — who/what services consume the data | Documented per customer | ⬜ |
+| **Security & compliance** — IAM, RBAC, encryption, industry/geographic compliance | Documented per customer | ⬜ |
+
+### AI-Powered Apps Assessment (in addition)
+
+The partner must demonstrate capability to assess workloads or business processes for the customer's AI app or agent use case, covering:
+
+| Area | Required Coverage | Status |
+|---|---|---|
+| Success criteria for Azure AI services use cases (e.g., accuracy threshold) | Documented | ⬜ |
+| Data requirements and data labelling requirements | Documented | ⬜ |
+| Performance, load, throughput, transaction requirements | Documented | ⬜ |
+| Usage option (Container vs. Azure host) | Documented | ⬜ |
+| If **Azure AI Search** is used: ability to price, size, scale; both Push and Pull ingestion methods; usage of advanced features (vector search, scoring profiles, synonym mapping, custom skills) | Documented per customer | ⬜ |
+| (Optional) **GenAI Readiness Assessment** output reflecting customer readiness + recommended mitigations | PDF | ⬜ |
+| (Optional) **AI Center of Excellence (COE)** outputs — governance, model evaluation frameworks, adoption roadmaps | PDF | ⬜ |
+
+### Accepted Documentation (provide ≥ 2 per customer)
+
+- Assessment Report
+- Assessment Checklist
+- Templates or Questionnaires
+- Project Plans
+- Data Migration Assistant (DMA) Reports
+- Other Third-party Tooling Reports
+- (For GenAI / AI Solution Play / AI COE): GenAI Readiness Assessment output, AI Solution Play artefacts, Customer scenario assessments, Architecture / design documentation for AI workloads, AI COE outputs (optional)
+
+<Aside type="tip">
+  V1.8.1 (Feb 24, 2026 update) clarified: **AI Solution Play Alignment is REMOVED**, **GenAI Readiness Assessment is now OPTIONAL** (was required in V1.7), and **AI COE deliverables are OPTIONAL supporting evidence**. Focus on the core assessment coverage; supplement with GenAI/COE if available.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Assessment artefact pattern
+
+A defensible assessment report has these sections per customer:
+
+1. **Executive summary** — challenge, AI suitability rationale, recommended Azure AI portfolio
+2. **Business need analysis** — pain points, ROI projection, fit/gaps, governance, security, budget, ethics/RAI
+3. **Solution identification** — use cases, current infra (or greenfield rationale), logical architecture, data, AI Ops, KPIs, model requirements, performance, roles, networking
+4. **Data inventory** — sources, classifications, masking, destination, consumers
+5. **Security & compliance** — IAM, RBAC, encryption, industry/geo compliance
+6. **AI-Powered Apps deep-dive** — success criteria, data labelling, perf, container vs. host, Azure AI Search specifics (if used)
+7. **Recommendations & next steps**
+
+### Greenfield projects
+
+Greenfield AI projects are explicitly accepted as evidence. Document the greenfield rationale (no migration baseline, new business capability) so the auditor doesn't have to ask.
+
+### Azure AI Search specifics
+
+If the customer's solution uses Azure AI Search, the assessment must demonstrate:
+- Pricing, sizing, and scaling for storage capacity, query performance, throughput
+- Experience with both Push and Pull ingestion methods
+- Use of advanced search features: vector search, scoring profiles for relevancy, synonym mapping, and/or custom skill development
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Assessment artefact 1 | | ⬜ Not started | | |
+| Customer 1 — Assessment artefact 2 | | ⬜ Not started | | |
+| Customer 2 — Assessment artefact 1 | | ⬜ Not started | | |
+| Customer 2 — Assessment artefact 2 | | ⬜ Not started | | |
+| Customer 3 — Assessment artefact 1 | | ⬜ Not started | | |
+| Customer 3 — Assessment artefact 2 | | ⬜ Not started | | |
+| (Optional) GenAI Readiness Assessment outputs | | ⬜ Not started | | |
+| (Optional) AI COE outputs | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Only two customers documented:** Module B requires three (3) unique customers — non-negotiable.
+- **Missing AI-Powered Apps deep-dive:** This is a separate required dimension on top of the general assessment. Include it for every customer using Azure AI services.
+- **Azure AI Search assessment without pricing/sizing or Pull-vs-Push coverage:** Common gap for partners doing RAG implementations.
+- **Greenfield project without clearly stated greenfield rationale:** Auditor will probe; pre-empt the question.
+- **Only one evidence artefact per customer:** Minimum of two artefacts per customer is required.
+- **Mass-produced template with no per-customer specifics:** Auditor probes for customer-specific responses — generic templates fail.

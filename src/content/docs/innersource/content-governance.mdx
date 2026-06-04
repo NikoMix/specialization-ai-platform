@@ -1,0 +1,98 @@
+---
+title: "Innersource – Content Governance"
+description: Lifecycle, ownership, and review cadence for content in the AI Platform on Azure Specialization repo.
+sidebar:
+  label: Content Governance
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Why governance
+
+Content rots. Microsoft renames services. Azure changes pricing. Audit
+checklists update twice a year. Without a lifecycle and a review cadence,
+this repo becomes an archive of inaccurate claims that *hurt* the practice.
+
+This page defines the lifecycle, the owners, and the cadence.
+
+## Lifecycle states
+
+```
+Draft  →  Reviewed  →  Endorsed  →  Deprecated
+```
+
+| State | Meaning | Who can promote / demote | Visible on the site |
+|---|---|---|---|
+| **Draft** | Author has merged; not yet reviewed by a CODEOWNER. | Anyone (by merging) | Yes, with a *draft* note |
+| **Reviewed** | A CODEOWNER has reviewed and accepted. | CODEOWNER for the path | Yes |
+| **Endorsed** | Practice lead has formally endorsed for customer use. | Practice lead | Yes, with an *endorsed* badge |
+| **Deprecated** | No longer accurate; kept for history; do not use. | CODEOWNER for the path | Yes, with a *deprecated* warning |
+
+Implementation: state is tracked in the page frontmatter under a `governance`
+key (added during the first review pass — initial scaffolding pages do not
+have it yet):
+
+```yaml
+governance:
+  state: endorsed
+  last_reviewed: 2026-04-15
+  reviewer: name@org
+  next_review: 2026-10-15
+```
+
+## Ownership
+
+CODEOWNERS at the repo root pins **one practice area per path**. Default
+mapping (override per repo as practice teams form):
+
+| Path | Owner |
+|---|---|
+| `src/content/docs/module-a/**` | Audit owner |
+| `src/content/docs/module-b/**` | Audit owner |
+| `src/content/docs/engagement/**` | Practice lead |
+| `src/content/docs/innersource/**` | Community manager |
+| `.github/agents/**` | Engagement Agent maintainer |
+| `.github/memories/**` | Community manager |
+| `.github/workflows/**` | Platform / DevX |
+
+Owners are **named individuals**, not aliases. Rotate annually and update
+CODEOWNERS in the same PR.
+
+## Review cadence
+
+| Content area | Cadence | Trigger |
+|---|---|---|
+| Module A / B audit content | Bi-annual | New checklist version, Feb-end + Aug-end |
+| Engagement playbook | Quarterly | Quarter-end + after any post-engagement lesson |
+| Reference architectures | Quarterly | + ad-hoc after major Azure service update |
+| Innersource pages | Annual | Practice anniversary |
+| Engagement Agent profile | Quarterly | Sync with content changes |
+
+A review = open an issue tagged `governance-review`, walk every page in
+scope, update `last_reviewed` + `next_review`, file follow-up issues for
+material rewrites.
+
+## Deprecation policy
+
+- **Mark, don't delete**. Move state to `deprecated` and add a banner at the
+  top linking to the replacement page (if any).
+- Deprecated pages live for **at least 12 months** so external links don't
+  immediately break.
+- After 12 months, archive (move to `archive/` directory, exclude from
+  sidebar) — still don't delete unless legally required.
+
+## Conflict resolution
+
+When two reviewers disagree:
+
+1. Default to the **CODEOWNER for the path**.
+2. If still unresolved, escalate to **practice lead**.
+3. Document the decision in the page or issue as a *Decision* callout so the
+   next reviewer doesn't re-open the same debate.
+
+<Aside type="note">
+  Governance is lightweight on purpose. Heavy review processes kill
+  contribution. The goal is *named ownership* + a *cadence*, not a
+  multi-stage approval gate.
+</Aside>

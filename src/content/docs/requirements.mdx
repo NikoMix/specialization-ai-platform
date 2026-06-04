@@ -1,0 +1,107 @@
+---
+title: Pre-Qualification Requirements
+description: Prerequisites that must be satisfied in Partner Center before applying for the AI Platform on Microsoft Azure Specialization audit.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<Aside type="caution">
+  All pre-qualification requirements below must be satisfied **before** requesting an audit from Partner Center. The V1.8.1 audit checklist itself only covers Module A and Module B controls; the pre-qualification gates (designation, ACR, certifications, customer diversity) are surfaced and validated through Partner Center.
+
+  **Always confirm the current thresholds and eligible service lists in Partner Center** — they are tuned per program cycle and may change without a new checklist version.
+</Aside>
+
+## Requirement 1 – Active Solutions Partner designation
+
+Your organisation must hold an **active Solutions Partner for Data & AI (Azure)** designation. This is the hard gate that unlocks the AI Platform specialization application path.
+
+| Designation | How to verify |
+|---|---|
+| Solutions Partner for **Data & AI (Azure)** | Partner Center → Overview → Membership |
+
+> ✅ **Evidence needed:** Screenshot of active designation from Partner Center, or the Partner Center PDF report showing designation status.
+
+<Aside type="note">
+  Gold/Silver competencies were retired Oct 3, 2022. The Solutions Partner for Data & AI (Azure) designation is the only accepted entry path.
+</Aside>
+
+---
+
+## Requirement 2 – Azure Consumed Revenue (ACR) thresholds
+
+> ⚠️ **`TODO: confirm from Partner Center`** — exact ACR pillars, eligible services, and dollar thresholds for the AI Platform specialization are maintained in Partner Center and are not republished in the V1.8.1 audit checklist PDF. Use the values shown on your Partner Center → Insights → Azure Revenue dashboard.
+
+Typical AI Platform pre-qualification surfaces an **AI services pillar** measured over the **last three (3) months**, covering services such as:
+
+- Azure OpenAI Service
+- Azure AI Foundry (including Agent Service)
+- Azure Machine Learning
+- Azure AI Search
+- Other Azure AI Services (Vision, Speech, Language, Document Intelligence, etc.)
+
+> ✅ **Evidence needed:** Partner Center → Insights → Azure Revenue → export for the last three full months. Confirm with your Microsoft PDM if you are within 10% of the threshold (data can lag 2–4 weeks).
+
+---
+
+## Requirement 3 – Certified individuals
+
+> ⚠️ **`TODO: confirm from Partner Center`** — exact certification IDs and headcount requirements for AI Platform pre-qualification are maintained in Partner Center.
+
+Typical certifications partners working toward AI Platform should track:
+
+| Certification | Role |
+|---|---|
+| **AI-102** — Azure AI Engineer Associate | AI services implementation |
+| **AI-900** — Azure AI Fundamentals | Foundational AI knowledge |
+| **DP-100** — Azure Data Scientist Associate | Machine learning on Azure |
+| **AZ-204** — Azure Developer Associate | App development on Azure |
+| **AZ-305** — Azure Solutions Architect Expert | Architecture / WAR |
+
+> ✅ **Evidence needed:** Microsoft Learn transcript per individual, mapped to Partner Center MCID. Confirm minimum unique-individual count from Partner Center.
+
+---
+
+## Requirement 4 – Customer diversity / DPOR-linked customers
+
+> ⚠️ **`TODO: confirm from Partner Center`** — minimum number of unique DPOR/PAL/CSP-linked customers contributing to AI Platform ACR is set in Partner Center.
+
+For the audit itself, **Module B controls require at least three (3) unique customer projects completed within the last twelve (12) months** — the customer diversity needed for pre-qualification is generally aligned with that.
+
+> ✅ **Evidence needed:** Partner Center → Insights → Azure Revenue → "By Customer" view; PAL/DPOR association records.
+
+---
+
+## Requirement 5 – Module A waiver eligibility (optional)
+
+If you have a **Module A Pass within the last two (2) years** from any Azure specialization A+B audit, or an **AEMSP V1.9+ Module 3.A Pass within the last year**, you may waiver out of the Module A portion of this audit.
+
+| Source | Validity window |
+|---|---|
+| Module A+B Pass from any Azure specialization | 2 years |
+| AEMSP Module 3.A Pass | 1 year |
+
+If unsure, email the Azure Partner Specializations alias (`AzureAS@microsoft.com`) with your Partner Center MPN PGA ID before applying.
+
+---
+
+## Pre-application readiness checklist
+
+<Steps>
+
+1. Confirm Solutions Partner for Data & AI (Azure) is **active** in Partner Center.
+2. Export ACR for the last three full months and verify against the current Partner Center pre-qualification thresholds.
+3. Inventory certified individuals and verify each named cert is current.
+4. Confirm DPOR / PAL / CSP customer associations are recorded in Partner Center.
+5. Decide whether you are auditing **Module B only** (Module A waivered) or **Module A + B**.
+6. Confirm the **audit checklist version in force on your planned audit date** (currently V1.8.1; V1.9 in preview).
+7. Identify a stakeholder who can navigate the **entire** audit — they must be present for the full session.
+8. Schedule SME personnel for each control area.
+9. Submit the application in Partner Center; you have **30 calendar days** to complete the audit after approval.
+
+</Steps>
+
+<Aside type="tip">
+  The ai-apps reference repo this template was modelled on enumerates specific ACR pillar thresholds and certification IDs because those were extracted from a public partner-readiness deck. For AI Platform, prefer the live Partner Center values over any hard-coded numbers in this guide — Microsoft updates them per cycle.
+</Aside>

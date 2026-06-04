@@ -1,0 +1,105 @@
+---
+title: "B.4.2 – Post-Deployment Documentation"
+description: Evidence requirements for control B.4.2 – post-deployment documentation, decisions, designs, SOPs for three customers.
+sidebar:
+  label: "4.2 Post-Deployment Documentation"
+  order: 7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies you provide **documentation post-deployment** to ensure customers are successful in using the new AI Platform services in Azure, for three (3) unique customers within the last twelve (12) months. **Greenfield projects are accepted.**
+
+The partner must demonstrate:
+- How the partner **documents decisions, architectural designs, and procedures** that were implemented
+- **Standard Operating Procedures (SOPs)** for the business-as-usual operations team describing 'how-to' scenarios
+
+Projects may be the same as those evidenced in B.3.1.
+
+**Typical questions:**
+- Show us the post-deployment documentation pack for this customer.
+- Walk us through the SOPs the BAU operations team uses.
+- Where is decisions log captured and how is it kept current?
+
+---
+
+## Required Evidence Checklist
+
+For each of **three (3) unique customers**, provide documentation including one or more of:
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Solution Design Document** (final, post-deployment annotated) | PDF, Word | ⬜ |
+| 2 | **Project Plan + Migration / Deployment Sequence** | PDF, Excel | ⬜ |
+| 3 | **Architecture Diagrams with implementation plans** | PDF, Visio | ⬜ |
+| 4 | **Operating Procedure documentation (SOPs)** for BAU operations team | PDF, Word | ⬜ |
+| 5 | **As-built Documentation with Acceptance documentation** | PDF | ⬜ |
+| 6 | Completion within the **last 12 months** verifiable | Dated PDF | ⬜ |
+
+<Aside type="tip">
+  V1.8.1 wording uses "or" between the document types — technically a single document type per customer would meet the literal requirement. In practice, auditors expect to see **both architectural / design artefacts and operational SOPs** because the control narrative explicitly requires demonstrating both decisions/designs AND SOPs. Include at least one document of each kind per customer to be safe.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Decisions, designs, and procedures
+
+The auditor wants to see how decisions and designs are captured for ongoing reference. A defensible artefact set:
+- **Decisions log** — architectural decision records (ADRs) or similar
+- **As-built diagrams** — match what actually went live (not the original design if it changed)
+- **Procedures** — how the deployed system is operated, monitored, upgraded
+
+### Standard Operating Procedures (SOPs)
+
+SOPs for the BAU operations team must cover at minimum:
+
+| Scenario | SOP content |
+|---|---|
+| Routine monitoring | What dashboards to check, alert escalation paths |
+| Incident response | How to triage AI service incidents (rate limits, model failover, content-safety blocks) |
+| Cost monitoring | How to watch Azure OpenAI / Foundry consumption |
+| Model lifecycle | Model deployment, versioning, evaluation gating, rollback |
+| Security operations | RBAC review cadence, secret rotation, content safety review |
+| Customer support | How to triage end-user issues with AI responses |
+
+### As-built + Acceptance
+
+Combine the as-built documentation with the formal customer acceptance document. This single combined artefact often satisfies multiple checkboxes for the same customer.
+
+### Customer reuse
+
+Reuse the customers from B.3.1 / B.4.1. The evidence chain (Design → Deploy → Validate → Document) becomes a coherent story per customer, simplifying auditor review.
+
+### Greenfield
+
+Greenfield AI deployments are explicitly accepted. State greenfield context in the post-deployment doc.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Architectural / design artefact (as-built) | | ⬜ Not started | | |
+| Customer 1 — Operating procedures (SOPs) | | ⬜ Not started | | |
+| Customer 1 — Acceptance documentation | | ⬜ Not started | | |
+| Customer 2 — Architectural / design artefact (as-built) | | ⬜ Not started | | |
+| Customer 2 — Operating procedures (SOPs) | | ⬜ Not started | | |
+| Customer 2 — Acceptance documentation | | ⬜ Not started | | |
+| Customer 3 — Architectural / design artefact (as-built) | | ⬜ Not started | | |
+| Customer 3 — Operating procedures (SOPs) | | ⬜ Not started | | |
+| Customer 3 — Acceptance documentation | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **No SOPs delivered to the customer:** Most common gap. Many delivery partners stop at "as-built" and don't produce operational runbooks. SOPs are explicit in the control narrative.
+- **Documentation reflects original design, not as-built state:** Update the design doc after deployment to reflect what actually deployed (or attach a delta document).
+- **SOPs reference partner team rather than customer team:** Re-frame SOPs to be usable by the customer's BAU ops team.
+- **No incident response procedures specific to AI services:** AI-specific incidents (rate-limit, content filter, model degradation) often missing from generic ops runbooks.
+- **Acceptance documentation undated or unsigned:** Acceptance must be formal and dated.

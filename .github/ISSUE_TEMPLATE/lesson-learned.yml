@@ -1,0 +1,63 @@
+name: Lesson Learned
+description: Share an anonymised post-engagement insight that should change the playbook
+title: "[Lesson] "
+labels: ["lesson-learned", "innersource"]
+body:
+  - type: input
+    id: engagement-id
+    attributes:
+      label: Engagement identifier (anonymised)
+      description: e.g. "Customer X – financial services – Q2 2026". Do not include real customer names.
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Engagement phase where the lesson surfaced
+      options:
+        - "Pre-sales / qualification"
+        - "Discovery"
+        - "Solution design"
+        - "Pilot / PoC"
+        - "Production rollout"
+        - "Hypercare"
+        - "Post-engagement / escalation"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Factual, anonymised. Include scale (cost / delay / customer impact) where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause
+      description: Why did it happen? Was the playbook silent on this? Was guidance wrong? Was a step skipped?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: What should change in the playbook / templates?
+      description: Be specific. Reference page(s), section(s), control(s). If you can, open a follow-up PR.
+    validations:
+      required: true
+  - type: textarea
+    id: audit-impact
+    attributes:
+      label: Does this affect audit evidence?
+      description: If yes, name the control(s) (e.g., A.3.2, B.3.1).
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have anonymised all customer identifiers.
+          required: true
+        - label: I have not included PII, customer IP, or sales-sensitive data.
+          required: true

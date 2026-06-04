@@ -1,0 +1,141 @@
+---
+title: "Deliverable Template – High-Level Design (HLD)"
+description: HLD template for AI Platform on Azure engagements covering business context, target-state, AML/Foundry topology, MLOps pipeline, security, RAI, and cost.
+sidebar:
+  label: HLD Template
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## When to use this
+
+End of **solution design** (after discovery + WAF + assessments). The HLD is
+the customer-facing target-state document signed off before build starts.
+Paired with the [LLD Template](../lld-template/) which adds implementation
+detail.
+
+## Template structure
+
+> Copy each `## n. Section` heading below into your customer document. Replace
+> the bracketed prompts with engagement-specific content.
+
+### 1. Document control
+
+- Version, author, reviewers, approver, date, distribution list, change log.
+
+### 2. Executive summary
+
+- One paragraph: the platform we will build, the use cases it will serve, the
+  business outcomes.
+- One paragraph: the four [outcome commitments](../../offering-one-pager/).
+
+### 3. Business context
+
+- Customer strategic ambition (extract from discovery deck).
+- In-scope use cases with KPIs.
+- Out-of-scope (explicit).
+- Stakeholders + RACI.
+
+### 4. Current state
+
+- Existing Azure footprint summary.
+- Existing AI/ML inventory (models in production, data science tooling).
+- MLOps maturity score (from discovery).
+- Key gaps surfaced by the WAF assessment.
+
+### 5. Target-state architecture
+
+- Diagram: target-state platform (link to reference architecture chosen).
+- Component table:
+
+  | Layer | Component | Azure service | Notes |
+  |---|---|---|---|
+
+- Cross-link to the chosen [reference architecture](../../reference-architectures/).
+
+### 6. AML / Foundry topology
+
+- Subscriptions + resource group strategy (dev / staging / prod).
+- AML workspace(s), compute targets, model registry, storage layout.
+- Foundry hub + project topology (mandatory for production deployments under
+  V1.8.1 — see [B.3.1](../../../module-b/3-1-deployment/)).
+- Naming convention.
+
+### 7. Network & identity
+
+- VNet topology (hub-spoke or isolated), managed VNet decisions.
+- Private endpoints inventory.
+- Egress control strategy.
+- Entra ID design: groups, roles, managed identities, federated CI/CD identity.
+
+### 8. Data flows
+
+- Source systems → ingestion → curated zone → feature store → training.
+- Ground-truth labelling pipeline (if supervised).
+- Inference data flow (request → endpoint → log).
+- Sensitivity classifications applied at each hop.
+
+### 9. MLOps pipeline
+
+- Pipeline stages: data → train → register → evaluate → deploy → monitor →
+  retrain.
+- Promotion gates per stage (what blocks promotion).
+- CI/CD tool (GitHub Actions / Azure DevOps), branching strategy, environments.
+- Trigger model (PR, schedule, drift, business event).
+
+### 10. Responsible AI controls
+
+- RAI Standard V2 review completed: ✅ / 🟡 / ⬜ (linked).
+- Impact Assessment(s) completed per use case (linked).
+- Content safety configuration per use case.
+- Evaluation suite per model (groundedness / relevance / safety / custom
+  metrics).
+- RAI scorecard cadence + sign-off path.
+- Cross-link to [B.2.1](../../../module-b/2-1-solution-design/).
+
+### 11. Observability & operations
+
+- Diagnostic settings & log destinations.
+- KPI dashboards (model + business).
+- Drift detection configuration.
+- Alerting (who, what threshold, what runbook).
+- On-call rotation impact.
+
+### 12. Cost model
+
+- GPU compute estimate (training + inference, by SKU).
+- PTU vs standard tradeoff per use case (with assumptions).
+- Storage egress estimate for training data.
+- Other Azure consumption (AI Search, Log Analytics, Key Vault, …).
+- FinOps tagging convention.
+- Total run-rate range with sensitivity analysis.
+
+### 13. Risks & mitigations
+
+- Risk register: technical, RAI, operational, commercial. Severity + owner +
+  mitigation.
+
+### 14. Decision log
+
+- Decisions taken during design that the customer must own going forward.
+
+### 15. Acceptance criteria
+
+- The [Definition of Done](../../definition-of-done/) checklist verbatim.
+
+### 16. Appendices
+
+- WAR export
+- AI Maturity Assessment
+- FinOps Review
+- TAGA report
+- RAI Impact Assessments
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Found a section pattern that worked particularly well (or one customers
+  always skip)? Update the section list above and PR. Tag `template`,
+  `innersource`.
+</Aside>

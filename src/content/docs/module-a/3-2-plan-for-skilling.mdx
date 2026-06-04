@@ -1,0 +1,92 @@
+---
+title: "A.3.2 – Plan for Skilling"
+description: Evidence requirements for control A.3.2 – skilling plan for two customers including TAGA for AI Platform.
+sidebar:
+  label: "3.2 Plan for Skilling"
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies that you have **documented a skilling plan** to prepare the customer's technical staff for the new cloud environment, for two (2) unique customers within the last twelve (12) months. For **AI Platform on Azure** partners (this specialization), a **Technical Assessment for Generative AI in Azure (TAGA)** report is required to determine the necessary AI skills.
+
+The plan must include:
+
+1. New skills the technical roles need (IT Admins, IT Governance, IT Operations, IT Security, etc.).
+2. **TAGA report** — required for AI Applications and AI Platform on Azure specializations.
+3. Knowledge transfer resources (Microsoft Learn paths, technical certifications, or comparable resources).
+
+**Typical questions:**
+- Show us the skilling plan for this customer and the roles it covers.
+- Walk us through the TAGA report and the AI skill gaps it identified.
+- Which Microsoft Learn paths / certifications did you map onto each role?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Skilling plan document** identifying roles (IT Admins, Governance, Operations, Security, etc.) and the new skills each needs | PDF, Word, slides | ⬜ |
+| 2 | **TAGA report** (Technical Assessment for Generative AI in Azure) — required for AI Platform | PDF | ⬜ |
+| 3 | **Knowledge transfer resources** mapped to roles (Microsoft Learn paths, cert tracks, vendor courses) | PDF, link list | ⬜ |
+| 4 | Customer-facing presentation OR planning document OR post-deployment documentation that surfaces the skilling plan | PDF | ⬜ |
+| 5 | Project completion within the **last 12 months** verifiable | PDF | ⬜ |
+| 6 | Repeat all of the above for a **second unique customer** | — | ⬜ |
+
+<Aside type="tip">
+  The TAGA report is the AI-Platform-specific differentiator for this control. Without it, your skilling plan is insufficient regardless of how comprehensive the role coverage is. See Microsoft [How to Build a Skilling Readiness Plan](https://learn.microsoft.com/azure/cloud-adoption-framework/organize/cloud-adoption-skills) for the underlying guidance.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Skilling plan structure
+
+A defensible skilling plan covers:
+
+| Role | Current state | Target state | Skill gaps | Learning resources | Owner | Timeline |
+|---|---|---|---|---|---|---|
+| IT Admin | … | … | … | AZ-104 + Learn paths | | |
+| IT Governance | … | … | … | SC-100 / SC-300 | | |
+| IT Operations | … | … | … | AZ-400 / SRE Learn path | | |
+| IT Security | … | … | … | SC-200 / AZ-500 | | |
+| AI Engineer | … | … | … | AI-102 / AI Foundry Learn paths | | |
+
+### TAGA report (mandatory)
+
+Run the [Technical Assessment for Generative AI in Azure (TAGA)](https://learn.microsoft.com/assessments/) with the customer. Export the report showing AI-specific skill gaps and recommendations. Map the recommendations into the skilling plan.
+
+### Knowledge transfer resources
+
+For each role, link to specific Microsoft Learn paths or certification study guides. Avoid generic "send them to Microsoft Learn" recommendations.
+
+### Customer-facing artefact
+
+The skilling plan must surface in customer-facing material — a presentation, planning doc, or post-deployment doc. An internal-only document does not satisfy the control.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Skilling plan | | ⬜ Not started | | |
+| Customer 1 — TAGA report | | ⬜ Not started | | |
+| Customer 1 — Customer-facing presentation/doc | | ⬜ Not started | | |
+| Customer 2 — Skilling plan | | ⬜ Not started | | |
+| Customer 2 — TAGA report | | ⬜ Not started | | |
+| Customer 2 — Customer-facing presentation/doc | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **TAGA report missing:** The most common cause of A.3.2 failure for AI Platform partners. TAGA is required, not optional, for this specialization.
+- **Plan covers generic IT roles but not AI-specific roles:** Add AI Engineer / Data Scientist / MLOps roles explicitly.
+- **Learn-paths listed without role mapping:** Each resource should map to a role's skill gap.
+- **Internal skilling plan only:** Must be reflected in customer-facing or post-deployment material.
+- **No completion date or owner per skilling action:** Auditor wants to see the plan is actionable, not aspirational.

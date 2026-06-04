@@ -1,0 +1,96 @@
+---
+title: "Deliverable Template – Knowledge Transfer Plan"
+description: KT plan template for handing the AI Platform to the customer's operations and data-science teams.
+sidebar:
+  label: KT Plan Template
+  order: 4
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+Draft at the **start of production rollout**, execute over the **last 2-3 weeks
+of the engagement** running into hypercare. KT is *not* a single workshop —
+it is a sequence with recorded artefacts.
+
+## Inputs
+
+| # | Input | Source |
+|---|---|---|
+| 1 | List of customer roles to be trained | Customer sponsor |
+| 2 | Existing customer skills (from TAGA report) | TAGA |
+| 3 | Engagement runbook + LLD | Engagement team |
+
+## Audience-by-audience plan
+
+### Customer Cloud / Platform Engineer
+
+| Session | Duration | Format | Output |
+|---|---|---|---|
+| LZ walkthrough (Bicep/Terraform modules) | 2h | Live + recorded | They can re-deploy to a new subscription |
+| Network & private endpoints deep-dive | 1h | Live + recorded | They can troubleshoot DNS resolution issues |
+| Identity & RBAC | 1h | Live + recorded | They can add a new project safely |
+| Cost dashboards & FinOps | 1h | Live + recorded | They can answer "what did use case X cost last month?" |
+
+### Customer MLOps Engineer
+
+| Session | Duration | Format | Output |
+|---|---|---|---|
+| AML SDK v2 + CLI v2 fundamentals | 2h | Live + lab | They can submit a training job |
+| MLOps pipeline walkthrough (end to end) | 3h | Live + lab | They can change a pipeline component and ship |
+| Model registry, model cards, lineage | 1h | Live | They understand promotion gates |
+| Endpoint operations (deploy, blue/green, rollback) | 2h | Live + lab | They can perform a controlled rollback |
+| Observability (KQL, alerts, drift dashboards) | 2h | Live + lab | They can author a new alert |
+
+### Customer Data Scientist
+
+| Session | Duration | Format | Output |
+|---|---|---|---|
+| Notebook / VS Code dev loop on AML | 1h | Live | They can develop locally and submit jobs |
+| Experiment tracking with MLflow | 1h | Live | They register experiments per convention |
+| Submitting work to the model registry | 1h | Live | They follow the registry contract |
+| RAI evaluation suite usage | 2h | Live + lab | They can add evaluation cases for a new model |
+
+### Customer Operations / On-call
+
+| Session | Duration | Format | Output |
+|---|---|---|---|
+| Runbook walkthrough | 2h | Live + tabletop | They can execute every section 4 scenario |
+| Incident response drill (Sev 1 endpoint outage) | 90m | Tabletop simulation | Confidence to take primary on-call |
+| Incident response drill (model quality regression) | 90m | Tabletop simulation | Confidence to escalate appropriately |
+| DR drill (re-deploy LZ from IaC) | 4h | Hands-on | They can recover the platform |
+
+### Customer Responsible AI / Governance
+
+| Session | Duration | Format | Output |
+|---|---|---|---|
+| RAI Standard V2 review walkthrough | 90m | Live | They can lead the next review |
+| Impact Assessment template walkthrough | 60m | Live | They can complete for a new use case |
+| RAI scorecard cadence + sign-off | 60m | Live | They own the sign-off going forward |
+
+## Step-by-step rollout
+
+<Steps>
+1. **T-3 weeks**: confirm audience, scheduling, prerequisites.
+2. **T-2 weeks**: distribute pre-reads (runbook + LLD + this KT plan).
+3. **Weeks 1-2**: deliver sessions in the order above.
+4. **End of week 2**: customer drills (DR, incident response, pipeline change).
+5. **Week 3 (hypercare)**: shadow + reverse-shadow on real activities.
+6. **End of hypercare**: completion sign-off using the
+   [Definition of Done](../../definition-of-done/) KT section.
+</Steps>
+
+## Artefacts to leave behind
+
+- Recordings of every live session (customer-accessible store).
+- Lab guides + completed lab outputs.
+- Annotated copy of the runbook + LLD.
+- Quick-reference cheat-sheets per role (1 page each).
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Identified a topic that consistently needed extra explanation? Update the
+  duration estimate or add a session. PR with tag `template`, `innersource`.
+</Aside>

@@ -1,0 +1,92 @@
+---
+title: "A.3.1 – Repeatable Deployment (Azure Landing Zone)"
+description: Evidence requirements for control A.3.1 – repeatable Azure Landing Zone deployment using IaC for two customers.
+sidebar:
+  label: "3.1 Repeatable Deployment"
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies adherence to **Azure Landing Zone (ALZ) design areas** through a **repeatable deployment** for two (2) unique customers within the last twelve (12) months. The deployment must configure, at minimum, identity, networking, and resource organisation, and use **Bicep, Terraform, or ARM** templates (any one — not all three) to deploy the environment configuration. The **Azure Landing Zone Review** assessment must be used to ensure a multi-regional or multi-zone redundancy policy is configured.
+
+**Typical questions:**
+- Which ALZ approach did you take for this customer (Start small / Full ALZ / Alternative / Brownfield)?
+- Show us the Bicep/Terraform/ARM template that automates the deployment.
+- Walk us through the Azure Landing Zone Review and the redundancy policy it surfaced.
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | Identified **ALZ approach** for the customer (Start small / Full ALZ conceptual / Alternative / Brownfield) | PDF, slides | ⬜ |
+| 2 | **Repeatable deployment template** — Bicep, Terraform, OR ARM (any one; not all three required) | Source repo link, ZIP, PDF | ⬜ |
+| 3 | Template configures **Identity** (Microsoft Entra ID or equivalent) | Code, PDF | ⬜ |
+| 4 | Template configures **Networking topology** (Define an Azure network topology — incl. hybrid via ExpressRoute / VPN Gateway when applicable) | Code, diagram | ⬜ |
+| 5 | Template configures **Resource organisation** (tagging + naming standards) | Code, policy | ⬜ |
+| 6 | **Azure Landing Zone Review** assessment completed showing multi-region or multi-zone redundancy configured | PDF | ⬜ |
+| 7 | Deployment record / log showing the template was used for the customer | Pipeline log, screenshot | ⬜ |
+| 8 | Repeat all of the above for a **second unique customer** | — | ⬜ |
+
+<Aside type="tip">
+  The V1.8.1 update explicitly clarified: partners can use **Bicep, Terraform, OR ARM** — not all three simultaneously. Partners may also use the [Azure Landing Zone Accelerator](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/) (Bicep, Terraform, or portal) as an accepted toolset.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### ALZ approach selection
+
+Document explicitly which of the four approaches applies per customer:
+
+1. **Start small and expand** — ALZ does not deploy governance/operations configs (added later).
+2. **Full ALZ conceptual architecture** — standard governance/operations configured up-front.
+3. **Alternative approach** — proprietary or hybrid; must clearly articulate the approach.
+4. **Brownfield scenario** — existing landing zone updated to follow CAF best practices.
+
+If a customer deviated from the prescribed architecture, document the customer requirements that justified the deviation.
+
+### IaC template
+
+Capture the template's source location (e.g., partner's IP repo, CAF accelerator fork) and the actual file(s) used for this deployment. Show:
+- Identity module (Entra ID configuration)
+- Network module (hub/spoke or vWAN topology; ExpressRoute/VPN when present)
+- Resource organisation module (management groups, subscriptions, tags, naming)
+
+### Azure Landing Zone Review
+
+Complete the [Azure Landing Zone Review](https://learn.microsoft.com/assessments/azure-landing-zone-review/) per customer. The review must surface and confirm **multi-regional or multi-zone redundancy** policy. Export the assessment.
+
+### Deployment record
+
+Pipeline logs, deployment-stamp records, or screenshots that prove the template was actually executed for the customer environment.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — ALZ approach decision | | ⬜ Not started | | |
+| Customer 1 — IaC template (Bicep / TF / ARM) | | ⬜ Not started | | |
+| Customer 1 — Azure Landing Zone Review | | ⬜ Not started | | |
+| Customer 1 — Deployment record | | ⬜ Not started | | |
+| Customer 2 — ALZ approach decision | | ⬜ Not started | | |
+| Customer 2 — IaC template (Bicep / TF / ARM) | | ⬜ Not started | | |
+| Customer 2 — Azure Landing Zone Review | | ⬜ Not started | | |
+| Customer 2 — Deployment record | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Manual portal deployment claimed as "repeatable":** This control requires IaC. Portal-only deployments fail unless via the ALZ Accelerator portal flow with a stamped configuration.
+- **Azure Landing Zone Review skipped:** Often missed because partners assume the IaC alone is enough. The Review is explicitly required and must surface redundancy policy.
+- **Identity or Networking not configured:** A.3.1 requires all three (Identity, Networking, Resource organisation). The Analytics / Data Warehouse Migration waiver does **not** apply to AI Platform.
+- **No multi-region or multi-zone redundancy configured:** Required outcome of the Landing Zone Review. If the customer architecture is single-zone by design, document the explicit risk acceptance.
+- **Template lives only in customer's git, not retrievable for audit:** Ensure you retain a reference copy (with customer permission) or a redacted version for the audit.

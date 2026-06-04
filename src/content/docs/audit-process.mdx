@@ -1,0 +1,105 @@
+---
+title: Audit Process
+description: Step-by-step walkthrough of the AI Platform on Microsoft Azure Specialization audit conducted by ISSI.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## Who conducts the audit
+
+Microsoft uses an independent third-party audit company, **Information Security Systems International, LLC (ISSI)**, to schedule and conduct Azure specialization audits. All ISSI auditors are under a non-disclosure agreement (NDA) with Microsoft. Partners may also request a direct NDA between ISSI and the partner organisation during scheduling.
+
+## Audit roles
+
+| Role | Responsibility |
+|---|---|
+| **Auditor (ISSI)** | Reviews submitted evidence objectively; selects samples; probes for depth to validate that processes are mature and repeatable. |
+| **Partner** | Provides objective evidence for every checklist item; ensures the right SMEs are available; ensures all audit evidence is reproducible and verifiable. |
+| **Microsoft PDM** | Helps the partner understand requirements pre-application; may attend optional ISSI consulting sessions. **PDMs and other Microsoft FTEs may NOT attend the audit itself.** |
+
+## High-level audit flow (V1.8.1)
+
+<Steps>
+
+1. **Review** — Partner reviews specialization requirements and audit checklist in Partner Center; begins preparing evidence and confirms SMEs.
+
+2. **Apply** — Partner meets pre-requisites and submits the audit application in Partner Center (two stages: prerequisites + audit request).
+
+3. **Microsoft validation** — Microsoft confirms the partner meets all prerequisites.
+
+4. **Microsoft confirms** — Microsoft notifies ISSI that the partner is eligible.
+
+5. **Schedule** — ISSI schedules the audit with the partner within **2 business days**.
+
+6. **Conduct the audit** — Within **30 calendar days** of approval. Duration: 4 hours (Module B only) or 8 hours (Module A + B).
+
+7. **Gap Report (if needed)** — ISSI provides a Gap Report within **2 business days** if any Open Action Items remain.
+
+8. **Acknowledge & schedule Gap Review** — Partner acknowledges receipt within **2 business days** and schedules the Gap Review meeting.
+
+9. **Gap Review meeting** — Conducted within **15 calendar days** of the Gap Report; lasts ≤ 1 hour; partner presents evidence to resolve Open Action Items.
+
+10. **Final Report** — ISSI issues Final Report within **5 business days** and notifies Microsoft of Pass / No Pass.
+
+11. **Microsoft notifies partner** — Within **2 business days** of the result.
+
+</Steps>
+
+<Aside type="tip">
+  Steps 7–9 are skipped entirely if you pass on the first attempt with no Open Action Items. Coming in well-prepared eliminates the Gap Review path.
+</Aside>
+
+## Evidence rules
+
+| Rule | Detail |
+|---|---|
+| **Live demonstrations** | Auditor must be shown source documents and live systems — not just PowerPoint summaries. |
+| **PowerPoint** | Acceptable for high-level overview; **excerpts alone are not acceptable evidence**. |
+| **Probing questions** | Auditor will ask follow-up questions to validate maturity, repeatability, and effectiveness of processes. |
+| **Sampling** | Auditor selects samples from the customer/project pool the partner offers. |
+| **Reproducibility** | Every artefact must be reproducible and verifiable; excerpts must trace to source. |
+| **Customer reuse** | The same customer may be reused across controls if every control's requirements are independently met. The same or different customers may be used between Modules A and B. |
+
+## Outcomes
+
+### Pass
+
+- Auditor presents a brief synopsis (strengths + opportunities for improvement).
+- Auditor delivers the Final Report to the partner.
+- Auditor notifies Microsoft.
+- Microsoft awards the AI Platform on Microsoft Azure Specialization for **one (1) calendar year**.
+
+### No Pass (after Gap Review)
+
+- Auditor delivers a Final Report detailing missed items.
+- Partner must restart the application process from scratch to re-attempt.
+
+### Withdrawal
+
+- Withdrawing partway through the audit results in a **No Pass** result.
+
+## Optional ISSI services
+
+| Service | What you get | Cost |
+|---|---|---|
+| **Audit Process & Controls Overview** | 1-hour group session walking through key checklist requirements and best practices | See ISSI |
+| **In-depth consulting engagement** | Custom audit-readiness preparation tailored to your evidence package | See [issi-inc.com](https://www.issi-inc.com/services/audit-readiness-preparation) |
+
+To ensure objectivity, ISSI assigns different auditors to consulting engagements vs. the actual audit.
+
+## Audit pricing (effective July 1, 2024)
+
+| Audit type | Price |
+|---|---|
+| Module B only | $2,400 USD |
+| Module A + B | $3,600 USD |
+
+A Gap Review meeting is included with each Module audit. Payment is due in full to ISSI **before** the audit begins; failure to pay results in cancellation.
+
+## After you pass
+
+- Specialization label valid for **1 calendar year** (PGA ID + PLA IDs from your audit application only — affiliates with separate Partner Center accounts cannot use the label).
+- Partner Center surfaces the Module B Anniversary Date (AD); use it to plan re-audit timing.
+- The `Create Audit Engagement Issues` workflow in this repo will recreate the issue set automatically on schedule for the next cycle.

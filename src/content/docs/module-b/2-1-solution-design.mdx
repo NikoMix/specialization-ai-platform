@@ -1,0 +1,133 @@
+---
+title: "B.2.1 – Solution Design"
+description: Evidence requirements for control B.2.1 – consistent solution design approach addressing assessment-phase requirements across three customers.
+sidebar:
+  label: "2.1 Solution Design"
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies you provide **solution designs showing a consistent approach** that addresses customer requirements captured in the assessment phase, for three (3) unique customers with Azure AI projects completed within the last twelve (12) months. **Greenfield projects are accepted.** Where any approach below is not applicable, the partner must state why.
+
+The design must demonstrate **Responsible AI** practice (RAI Standard V2 review acknowledgement + a completed Customer Impact Assessment) and **at least one** of two practice specialty competencies (A: AI model fine-tuning, OR B: AI-powered Apps & Agents with AI Foundry SDK).
+
+**Typical questions:**
+- Show us how the design addresses each of the assessment's data, security, and performance requirements.
+- Walk us through the Customer Impact Assessment for this AI system.
+- Demonstrate your competency in AI model fine-tuning (option A) or AI-powered Apps with AI Foundry SDK (option B).
+
+---
+
+## Required Evidence Checklist
+
+For each of **three (3) unique customers**, the design must address (where applicable):
+
+| # | Design Area | Coverage | Status |
+|---|---|---|---|
+| 1 | **User Roles** — developer, AI Engineers, data scientists, DevOps, AIOps; role-based access | Documented | ⬜ |
+| 2 | **Data Source** — all sources and file types ingested | Documented | ⬜ |
+| 3 | **Ingestion Engine** — Azure AI Foundry, Microsoft Fabric, Azure databases (or equivalent) | Documented | ⬜ |
+| 4 | **Data Storage** — Microsoft Fabric, Azure Databases, Azure Blob storage (or equivalent) | Documented | ⬜ |
+| 5 | **Encryption Method** — TDE, masking, Azure Key Vault (or equivalent) | Documented | ⬜ |
+| 6 | **Data Preparation** — AI Foundry, Microsoft Fabric, Azure databases (or equivalent) | Documented | ⬜ |
+| 7 | **Microsoft RAI Standard V2** — partner acknowledgement of read & review | Documented | ⬜ |
+| 8 | **Impact Assessment** — completed using the Impact Assessment Template + RAI Impact Assessment Guide | Documented | ⬜ |
+| 9 | **Security** — service & index-level (VNETs, private endpoints, RBAC, security filtering) | Documented | ⬜ |
+| 10 | **Sizing & performance** — meeting assessment-phase requirements | Documented | ⬜ |
+| 11 | **Monitoring** — performance monitoring & diagnostics | Documented | ⬜ |
+| 12 | **Cost control** — financial insights extractable from available data | Documented | ⬜ |
+| 13 | **Model / Algorithm / AI Service Selection** — incl. training method | Documented | ⬜ |
+| 14 | **Inferencing / Deployment** — ACI / AKS quotas, limits, managed endpoints; transparency, explainability, bias, disparity | Documented | ⬜ |
+| 15 | **Automation & DevOps** — DevOps, AIOps, CI/CD tools and processes | Documented | ⬜ |
+| 16 | **AI Architecture** — best-practice solution architecture for the selected AI services | Documented | ⬜ |
+
+### Practice specialty (at least one of A or B per partner)
+
+| Option | Required Demonstration | Status |
+|---|---|---|
+| **A. Building & fine-tuning of AI Models** | Model fine-tuning + Benchmarking + Securing models using Responsible AI | ⬜ |
+| **B. AI-powered Apps & Agents with AI Foundry SDK** | Azure AI services transactions, pricing & cost factored into design; AI interface & interaction design; container deployment architecture; cloud-native app design; Azure AI Search: data indexing & tuning (optional vector search); Azure AI Search: search pipeline | ⬜ |
+
+### Accepted Documentation (provide ≥ 2 per customer)
+
+- Project Plan
+- Functional Specifications
+- Architectural Diagram
+- Automated Tooling Reports
+- Physical and Logical diagrams
+- The partner acknowledgement for review of the **RAI Standard V2 as read**
+- A completed **Customer Impact Assessment** using the Impact Assessment Template
+
+<Aside type="tip">
+  RAI Standard V2 review and the Impact Assessment are **must-haves** — they are surfaced as design-area requirements (items 7 and 8) AND as accepted documentation options. Including both per customer makes B.2.1 effectively bullet-proof against RAI gaps.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### RAI Standard V2 acknowledgement
+
+The partner must demonstrate they have read and reviewed the [Microsoft RAI Standard V2](https://aka.ms/RAIStandardPDF). Accepted artefacts:
+- A signed/dated acknowledgement memo from the partner's lead AI architect
+- A team training record referencing the RAI Standard V2
+- A section in the design doc explicitly citing RAI Standard V2 alignment
+
+### Impact Assessment
+
+Per AI system created, complete the [Impact Assessment Template](https://aka.ms/RAIImpactAssessmentTemplate) using the [Responsible AI Impact Assessment Guide](https://aka.ms/RAIImpactAssessmentGuide). The completed assessment is itself an accepted evidence artefact.
+
+### Practice specialty — Option A (fine-tuning)
+
+If choosing Option A, evidence the three sub-competencies:
+- **Fine-tuning:** notebook / training scripts / fine-tuned model export
+- **Benchmarking:** evaluation harness output (e.g., Azure AI Foundry evaluation, MLflow runs)
+- **Securing models using Responsible AI:** content safety filters, jailbreak detection, prompt injection mitigation, RAI metrics
+
+### Practice specialty — Option B (Apps & Agents)
+
+If choosing Option B, evidence design for:
+- Azure AI services transactions and pricing/cost
+- AI interface & interaction design (chat UX, agent orchestration UI)
+- Container deployment architecture (ACA / AKS for the app tier)
+- Cloud-native App design and development
+- Azure AI Search: data indexing + data tuning for relevancy + performance (optional vector search)
+- Azure AI Search: search pipeline (orchestrator → ranker → reranker)
+
+### Greenfield rationale
+
+If any of the three customers is greenfield, state it explicitly in the design narrative.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Design artefact 1 | | ⬜ Not started | | |
+| Customer 1 — Design artefact 2 | | ⬜ Not started | | |
+| Customer 1 — RAI Standard V2 acknowledgement | | ⬜ Not started | | |
+| Customer 1 — Impact Assessment | | ⬜ Not started | | |
+| Customer 2 — Design artefact 1 | | ⬜ Not started | | |
+| Customer 2 — Design artefact 2 | | ⬜ Not started | | |
+| Customer 2 — RAI Standard V2 acknowledgement | | ⬜ Not started | | |
+| Customer 2 — Impact Assessment | | ⬜ Not started | | |
+| Customer 3 — Design artefact 1 | | ⬜ Not started | | |
+| Customer 3 — Design artefact 2 | | ⬜ Not started | | |
+| Customer 3 — RAI Standard V2 acknowledgement | | ⬜ Not started | | |
+| Customer 3 — Impact Assessment | | ⬜ Not started | | |
+| Practice specialty (A or B) demonstration | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **RAI Standard V2 acknowledgement missing:** Easiest to add and easiest to forget. Include in every design pack.
+- **Impact Assessment not completed using the official template:** Auditor will check format alignment with the template.
+- **Practice specialty competency neither A nor B clearly demonstrated:** Pick one explicitly; include hands-on artefacts (notebooks, code, deployment diagrams).
+- **Container deployment architecture absent (Option B):** Required even for SaaS-style AI apps; show the ACA / AKS deployment plan.
+- **Azure AI Search design without vector search OR scoring profiles OR synonym mapping OR custom skills:** B.1.1 requires showing usage of advanced features — that capability must also appear in the design.
+- **Generic design that doesn't reference assessment-phase findings:** Auditor probes for traceability from assessment to design.

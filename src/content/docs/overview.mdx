@@ -1,0 +1,78 @@
+---
+title: Overview
+description: What the AI Platform on Microsoft Azure Specialization audit is, how it is structured, and what to expect.
+sidebar:
+  order: 1
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+## About this specialization
+
+The **AI Platform on Microsoft Azure Specialization** is designed for partners to demonstrate deep knowledge, extensive experience, and proven success in planning and deploying AI Platform solutions on Microsoft Azure. Earning the specialization recognises that a partner can guide a customer end-to-end across the AI lifecycle: assessment → design → PoC/pilot → implementation → post-implementation.
+
+Partners who pass the audit receive a customer-facing label, a profile in the Microsoft AppSource partner gallery, and priority placement in Microsoft go-to-market programs.
+
+<Aside type="note">
+  This specialization was previously known as **AI and Machine Learning on Microsoft Azure Specialization**. Effective Jan 1, 2025 it was renamed to **AI Platform on Microsoft Azure Specialization**.
+</Aside>
+
+## Checklist version
+
+| Version | Effective dates | Status |
+|---|---|---|
+| **V1.8.1** | Jan 1 – Jun 30, 2026 | Active |
+| **V1.9 PREVIEW** | Jun 1, 2026 onwards | Partner preview |
+
+Audits run against the version in force on the **audit date**, not the application date. Confirm the live version in Partner Center before the audit.
+
+## Audit blueprint
+
+The audit is conducted remotely by **ISSI** (Information Security Systems International, LLC), an independent third party. Audits are evidence-based: the partner must present live demonstrations, source documents, and SME personnel to satisfy each checklist control.
+
+| Item | Detail |
+|---|---|
+| Modules | A (Azure Essentials Cloud Foundation) + B (AI Platform workload) |
+| Duration | 4 hours (Module B only) or 8 hours (Module A + B) |
+| Pricing | $2,400 USD (Module B) or $3,600 USD (Module A + B); Gap Review included |
+| Outcome | Pass or No Pass (Final Report issued within 5 business days) |
+| Status term | 1 calendar year per Pass; Module A waivers possible for 2 years |
+
+See the [Audit Process](../audit-process/) page for the full step-by-step flow.
+
+## How this repository is organised
+
+<CardGrid>
+  <Card title="Pre-qualification gate" icon="approve-check-circle">
+    Hard gates that must be confirmed in Partner Center *before* applying. See
+    [Pre-Qualification Requirements](../requirements/).
+  </Card>
+  <Card title="Module A — 7 controls" icon="document">
+    General Azure cloud foundation controls reused across multiple Azure
+    specializations. Pass result is reusable for 2 years across A+B audits.
+  </Card>
+  <Card title="Module B — 7 controls" icon="star">
+    AI Platform workload controls. At least **three (3) unique customer
+    projects** completed in the last 12 months are required for most controls.
+  </Card>
+  <Card title="Engagement Agent" icon="comment">
+    A GitHub Custom Agent profiled at `.github/agents/engagement-agent.agent.md`
+    that knows every control, evidence requirement, and common blocker.
+  </Card>
+</CardGrid>
+
+## Module A waiver
+
+A previous Module A+B audit Pass result within the last two (2) years satisfies Module A in any subsequent Azure specialization A+B audit. Azure Expert MSP partners who passed AEMSP V1.9+ Module 3.0 within the last year also waiver out of Module A. Confirm waiver eligibility with the Azure Partner Specializations team (`AzureAS@microsoft.com`) before applying.
+
+## Glossary (selected V1.8.1 terms)
+
+| Term | Meaning |
+|---|---|
+| **Project** | A customer engagement executed, deployed to production, and formally completed. Design-only or in-progress efforts do not qualify. |
+| **Completed Project** | Solution has gone live in production *and* has documented customer sign-off/acceptance. |
+| **Go-Live** | The date the customer solution becomes operational in production. Test/lab/pilot environments don't count unless formally transitioned to production. |
+| **PoC** | Limited-scope feasibility engagement. Does not count as a completed project unless the specific control allows it. |
+| **Greenfield Project** | A new deployment (not migration-based). Accepted **only where explicitly stated** in the control. The AI Platform specialization currently accepts greenfield projects. |
+| **Timeframe** | "Within the last twelve (12) months" is measured from the **audit date**. |
+| **Evidence** | Must be verifiable, customer-specific, and reproducible. Excerpts must be traceable to source artefacts. |

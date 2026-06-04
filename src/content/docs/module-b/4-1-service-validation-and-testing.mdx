@@ -1,0 +1,107 @@
+---
+title: "B.4.1 – Service Validation and Testing"
+description: Evidence requirements for control B.4.1 – validation, testing, and post-deployment Well-Architected Review for three customers.
+sidebar:
+  label: "4.1 Service Validation and Testing"
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies that you validate the deployment for three (3) unique customers within the last twelve (12) months, including:
+- The process and approach for **testing and evaluating** performance against end-user expectations and Azure best practices
+- Assessment (where applicable) against **Cloud Adoption Framework best practices** for: application design, monitoring, application performance management, code deployment, infrastructure provisioning, and testing
+- The process and approach for **evaluating and improving architectural best practices** to remediate workloads not meeting performance or cost expectations
+
+The partner must also provide exported results from a **completed Microsoft Well-Architected Review using the Operational Excellence pillar** (or the AI Assessment workload), conducted **post-deployment**, indicating the customer's name. **Greenfield projects are accepted.** Projects may be the same as those evidenced in B.3.1.
+
+**Typical questions:**
+- Walk us through the testing & performance validation for this customer.
+- Show the customer sign-off that the implemented solution met expectations.
+- Show the post-deployment WAR — specifically the Operational Excellence pillar (or AI Assessment) results.
+
+---
+
+## Required Evidence Checklist
+
+For each of **three (3) unique customers**, provide **both** of the following:
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Documentation of testing and performance validation** covering: application design / monitoring / app performance management / code deployment / infrastructure provisioning / testing | PDF, Word | ⬜ |
+| 2 | Documentation includes **customer sign-off** that the implemented solution met expectations | Signed PDF | ⬜ |
+| 3 | **Post-deployment WAR** export — **Operational Excellence pillar** (or AI Assessment), customer's name visible | PDF | ⬜ |
+| 4 | Process & approach for **evaluating + improving** architectural best practices to remediate issues | PDF | ⬜ |
+| 5 | Completion within the **last 12 months** verifiable | Dated PDF | ⬜ |
+
+<Aside type="tip">
+  B.4.1 explicitly requires the **Operational Excellence** pillar of the standard WAR, OR the AI Assessment workload — and it must be conducted **post-deployment**. Don't reuse the pre-deployment WAR from A.2.2. The post-deployment WAR is what closes the validation loop.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Testing & performance validation documentation
+
+Cover (where applicable) the CAF best-practice areas:
+
+| CAF area | What to show |
+|---|---|
+| **Application design** | Design review against AI workload patterns |
+| **Monitoring** | Deployed monitoring (Azure Monitor, App Insights, custom dashboards) |
+| **Application performance management** | APM tooling deployed and reading metrics |
+| **Code deployment** | CI/CD pipeline successful runs to production |
+| **Infrastructure provisioning** | IaC pipeline (Bicep / Terraform / ARM) successful provisioning |
+| **Testing** | Test plans, test reports, perf test results, load test results |
+
+### Customer sign-off
+
+Each customer must have a documented sign-off (per the project's acceptance criteria). Acceptable forms:
+- Signed acceptance document
+- Email chain with explicit acceptance (PDF-saved)
+- Project closure document with customer's representative's name + date
+
+### Post-deployment WAR (Operational Excellence)
+
+Run the [WAR](https://learn.microsoft.com/assessments/azure-architecture-review/) (Operational Excellence pillar) **after** the workload is in production. Alternatively, run the [Azure Well-Architected AI workload Assessment](https://learn.microsoft.com/assessments/) post-deployment.
+
+The WAR must:
+- Indicate the customer's name on the export
+- Be conducted within the last 12 months
+- Be post-deployment (timing referenceable to project plan / go-live date)
+
+### Evaluating + improving
+
+Show your process for remediation of underperforming workloads:
+- Performance review cadence
+- Findings → backlog → remediation cycle
+- Examples of remediations applied
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Testing & validation doc | | ⬜ Not started | | |
+| Customer 1 — Customer sign-off | | ⬜ Not started | | |
+| Customer 1 — Post-deployment WAR (Op Excellence) | | ⬜ Not started | | |
+| Customer 2 — Testing & validation doc | | ⬜ Not started | | |
+| Customer 2 — Customer sign-off | | ⬜ Not started | | |
+| Customer 2 — Post-deployment WAR (Op Excellence) | | ⬜ Not started | | |
+| Customer 3 — Testing & validation doc | | ⬜ Not started | | |
+| Customer 3 — Customer sign-off | | ⬜ Not started | | |
+| Customer 3 — Post-deployment WAR (Op Excellence) | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Pre-deployment WAR submitted in place of post-deployment WAR:** That's A.2.2 evidence. B.4.1 requires the **post-deployment** WAR.
+- **Wrong pillar:** Operational Excellence (or AI Assessment) is required — not Cost or Performance Efficiency.
+- **Customer sign-off missing or verbal:** Verbal sign-off is insufficient. Get it in writing per the glossary.
+- **Testing doc only covers performance testing:** Must cover the CAF areas — application design, monitoring, APM, code deployment, infra provisioning, testing.
+- **Remediation process described but no example applied:** Add at least one example per customer of a finding that was remediated.

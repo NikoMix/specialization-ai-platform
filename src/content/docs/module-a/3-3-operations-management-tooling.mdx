@@ -1,0 +1,99 @@
+---
+title: "A.3.3 – Operations Management Tooling"
+description: Evidence requirements for control A.3.3 – operations management tooling and sanitised security/compliance artefacts for two customers.
+sidebar:
+  label: "3.3 Operations Management Tooling"
+  order: 7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies the **documented deployment of at least one** of Azure Monitor, Azure Automation, or Azure Backup/Site Recovery (or a third-party equivalent) for two (2) unique customers within the last twelve (12) months, plus **automated security and compliance checks** integrated through GitHub Actions, Azure DevOps, or a third-party tool integrated with Microsoft Security DevOps. The partner must also provide at least one sanitised artefact from the security/compliance pipeline.
+
+**Typical questions:**
+- Walk us through the operations management tooling you deployed for this customer.
+- Show us the sanitised security scan or compliance artefact from the customer's pipeline.
+- How are PII and customer IP removed from the artefact, and how is it traceable to a specific pipeline run?
+
+---
+
+## Required Evidence Checklist
+
+For each of two (2) unique customers:
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | Deployed **at least one** of: **Azure Monitor** OR **Azure Automation** OR **Azure Backup/Site Recovery** (or 3P equivalent) | PDF, screenshots, IaC code | ⬜ |
+| 2 | Automated security/compliance checks integrated via **GitHub Actions** OR **Azure DevOps** OR 3P tool integrated with Microsoft Security DevOps | YAML pipeline, PDF | ⬜ |
+| 3 | **At least one sanitised artefact** from the list below | PDF / file | ⬜ |
+| 4 | Artefacts are **PII-free**, **customer-IP-free**, **timestamped**, and **traceable to specific pipeline runs** | Annotated PDF | ⬜ |
+| 5 | (Recommended) [Azure Advisor Reliability Review](https://learn.microsoft.com/azure/advisor/advisor-reference-reliability-recommendations) used to identify and remediate recommendations | PDF | ⬜ |
+
+### Accepted sanitised artefacts (provide at least one per customer)
+
+- A **security scan report** (e.g., from static analysis or secret scanning)
+- A **monitoring dashboard export** (e.g., from Azure Monitor or Log Analytics)
+- An **audit-ready YAML pipeline file** showing integrated security tasks, plus code scanning logs (e.g., CodeQL or push protection)
+- A **Software Bill of Materials (SBOM)**
+- A snapshot of **policy-as-code compliance** (e.g., Azure Policy results)
+
+<Aside type="tip">
+  Sanitisation is non-negotiable: any PII or customer IP in a submitted artefact will fail this control. Run a redaction pass, then a peer review, then attach. For GitHub Advanced Security exports for Azure DevOps configuration guidance, see [Microsoft Learn](https://learn.microsoft.com/azure/devops/repos/security/configure-github-advanced-security-features).
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Operations management tooling
+
+Choose at least one and document deployment per customer:
+
+| Product | Evidence to capture |
+|---|---|
+| **Azure Monitor** | Workspace + diagnostic settings deployed; alert rules; dashboard export |
+| **Azure Automation** | Runbooks; update management config; change tracking |
+| **Azure Backup / Site Recovery** | Recovery Services vault; backup policies; recovery test results |
+
+### Security & compliance pipeline integration
+
+Document the CI/CD pipeline that runs the automated checks. For GitHub Actions: workflow YAML showing CodeQL, secret scanning, dependency review, push protection. For Azure DevOps: the equivalent tasks via GHAS for Azure DevOps or 3P tools (Snyk, Checkmarx, etc.). The pipeline must be **integrated with Microsoft Security DevOps** or a 3P equivalent.
+
+### Sanitised artefact production
+
+For each artefact:
+- Generate from the pipeline (CodeQL SARIF, Defender DevOps results, Azure Policy compliance export, SBOM from `gh sbom` or `cyclonedx`, etc.)
+- Redact: customer names, secret values, internal hostnames, employee names/emails, IP-bearing code excerpts
+- Annotate with: pipeline run ID, timestamp, branch, commit SHA
+- Cross-reference: a pointer back to the (private) source run so traceability holds
+
+### Azure Advisor Reliability Review
+
+[Azure Advisor Reliability Reviews](https://learn.microsoft.com/azure/advisor/advisor-reference-reliability-recommendations) identify and prioritise reliability recommendations. The V1.8.1 update changed the reference from "Resiliency Review" → "Reliability Review" — use the current name.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Ops mgmt tooling deployment | | ⬜ Not started | | |
+| Customer 1 — Security/compliance pipeline YAML | | ⬜ Not started | | |
+| Customer 1 — Sanitised artefact (chosen type) | | ⬜ Not started | | |
+| Customer 1 — Advisor Reliability Review | | ⬜ Not started | | |
+| Customer 2 — Ops mgmt tooling deployment | | ⬜ Not started | | |
+| Customer 2 — Security/compliance pipeline YAML | | ⬜ Not started | | |
+| Customer 2 — Sanitised artefact (chosen type) | | ⬜ Not started | | |
+| Customer 2 — Advisor Reliability Review | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Artefacts contain PII or customer-identifiable data:** Hard fail. Redact before submission and have a peer verify.
+- **No traceability to pipeline run:** Auditor wants to confirm the artefact was machine-generated, not hand-crafted. Include run ID, commit SHA, timestamp.
+- **Only "we monitor in Azure Monitor" claimed, no deployment evidence:** Show the actual workspace, diagnostic settings, and dashboards.
+- **Security pipeline exists but no integration with Microsoft Security DevOps or 3P equivalent:** A bare `gh secret-scan` workflow is insufficient. Need the integrated security-scan capability per the control text.
+- **Analytics / Data Warehouse waiver assumed:** The waiver to skip this control is explicitly limited to Analytics and Data Warehouse Migration specializations. AI Platform partners must satisfy A.3.3.

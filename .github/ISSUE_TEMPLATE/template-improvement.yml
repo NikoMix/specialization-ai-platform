@@ -1,0 +1,67 @@
+name: Template Improvement
+description: Propose a change to an engagement playbook page or deliverable template
+title: "[Template] "
+labels: ["template", "engagement-playbook", "innersource"]
+body:
+  - type: dropdown
+    id: template
+    attributes:
+      label: Which template / page?
+      options:
+        - "Offering One-Pager"
+        - "Qualification Questionnaire"
+        - "Discovery Workshop Kit"
+        - "WAF Assessment"
+        - "MAP / Assessment Platform Inputs"
+        - "Reference Architectures (catalog page)"
+        - "HLD Template"
+        - "LLD Template"
+        - "Runbook Template"
+        - "KT Plan Template"
+        - "Hypercare Plan Template"
+        - "Definition of Done"
+        - "Other (specify below)"
+    validations:
+      required: true
+  - type: input
+    id: other
+    attributes:
+      label: If "Other", which page?
+      description: Repo-relative path, e.g. `src/content/docs/engagement/...`
+    validations:
+      required: false
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Which engagement phase?
+      options:
+        - "Pre-sales / qualification"
+        - "Discovery"
+        - "Solution design"
+        - "Pilot / PoC"
+        - "Production rollout"
+        - "Hypercare"
+        - "Cross-phase"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Concrete proposal — add, remove, or reword. Include the section heading you'd edit.
+    validations:
+      required: true
+  - type: textarea
+    id: customer-signal
+    attributes:
+      label: Customer signal driving this
+      description: Which customer / scenario surfaced the gap? Anonymise.
+    validations:
+      required: false
+  - type: textarea
+    id: maps-to-control
+    attributes:
+      label: Audit control(s) this maps to
+      description: If the change also affects audit evidence, name the control(s) (e.g., B.2.1, B.3.1).
+    validations:
+      required: false

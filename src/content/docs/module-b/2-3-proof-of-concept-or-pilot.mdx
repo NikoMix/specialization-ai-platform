@@ -1,0 +1,110 @@
+---
+title: "B.2.3 – Proof of Concept or Pilot"
+description: Evidence requirements for control B.2.3 – completed PoC or pilot project validating design decisions, including Azure AI services.
+sidebar:
+  label: "2.3 Proof of Concept or Pilot"
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies you have a **completed proof of concept (PoC) or pilot project** that validates design decisions, reviews them, and adjusts the design before production rollout. **One (1) customer** with a completed PoC or pilot within the past twelve (12) months is required, and the PoC must include at least one Azure AI Power Apps Service listed in B.1.1. **Greenfield projects are accepted.**
+
+The PoC documentation must cover:
+- Purpose
+- Customer pain points
+- Project success criteria
+- Intended benefits
+- Results for **Azure AI Foundry** (including its components like Azure OpenAI Service and Agent Service)
+
+**Typical questions:**
+- Walk us through the PoC's purpose and success criteria.
+- Show the design decisions the PoC validated and any design changes it triggered.
+- How were Azure AI Foundry components incorporated and tested in the PoC?
+
+---
+
+## Required Evidence Checklist
+
+For **one (1) customer** with a completed PoC or pilot:
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | Documentation of the PoC's **purpose** | PDF, slides | ⬜ |
+| 2 | Documented **customer pain points** addressed | PDF | ⬜ |
+| 3 | Documented **project success criteria** | PDF | ⬜ |
+| 4 | Documented **intended benefits** | PDF | ⬜ |
+| 5 | Documented **results for Azure AI Foundry** (Azure OpenAI Service, Agent Service, etc.) | PDF | ⬜ |
+| 6 | Inclusion of at least **one Azure AI Power Apps Service** from B.1.1 | Architecture diagram, code | ⬜ |
+| 7 | Evidence of **completion within the last 12 months** (or explicit timeline rationale if extended) | Dated PDF | ⬜ |
+| 8 | **At least two (2) evidence artefacts** from the accepted documentation list | — | ⬜ |
+
+### Accepted Documentation (provide ≥ 2)
+
+- PoC / Pilot **architecture diagrams**
+- Reference **architectural design blueprints**
+- **Test plans and results**
+- **Implementation documentation** or other PoC documents
+- A **Monitoring Tool report**
+
+<Aside type="tip">
+  PoCs can run shorter than 3 months or longer than 12 months. If the PoC timeline exceeds 12 months for design validation, communicate this to the auditor with proof of timeline and logical reasoning for the extended time — the auditor accepts justified extensions but expects the rationale.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### PoC scoping
+
+A defensible PoC document:
+- States the customer pain point clearly
+- Defines success criteria up-front (e.g., latency < 2s, accuracy ≥ 90%, cost-per-request ≤ X)
+- Identifies which design decisions are being validated
+- Captures intended business benefits and projected ROI
+
+### Azure AI Foundry results
+
+This is required for B.2.3. Show results from Azure AI Foundry components used (Azure OpenAI Service evaluation results, Agent Service interaction logs, model deployment metrics). Even a small PoC must surface real Foundry metrics.
+
+### Design adjustments
+
+The auditor probes "what changed because of the PoC". Capture:
+- Design decisions validated as-is
+- Design decisions revised post-PoC (with rationale)
+- Design decisions deferred to production for risk mitigation
+
+### Greenfield
+
+Greenfield PoCs are explicitly accepted. State the greenfield context in the doc.
+
+### Extended timeline
+
+If the PoC ran longer than 12 months, attach:
+- Original kickoff documentation with date
+- Timeline annotations explaining the duration
+- A rationale (e.g., complex enterprise validation, regulated industry sign-offs)
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer — PoC purpose / pain points / success criteria | | ⬜ Not started | | |
+| Customer — Azure AI Foundry results | | ⬜ Not started | | |
+| Customer — Evidence artefact 1 (e.g., architecture) | | ⬜ Not started | | |
+| Customer — Evidence artefact 2 (e.g., test plan & results) | | ⬜ Not started | | |
+| Customer — Completion / timeline evidence | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Azure AI Foundry results missing:** The PoC must specifically include Foundry components (Azure OpenAI / Agent Service). PoCs using only Azure ML or only generic Azure AI services without Foundry don't fully satisfy V1.8.1.
+- **Only one evidence artefact:** Minimum of two artefacts required.
+- **Success criteria documented post-hoc:** Auditor probes whether success criteria were set up-front. Have a dated artefact (kickoff deck, charter) showing criteria existed before testing.
+- **No demonstration of design adjustment:** A "PoC that confirmed everything" is suspicious. Show at least one design refinement or risk-acceptance call.
+- **PoC > 12 months without timeline rationale:** Pre-empt the conversation in the documentation.

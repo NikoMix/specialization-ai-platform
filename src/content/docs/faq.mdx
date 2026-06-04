@@ -1,0 +1,137 @@
+---
+title: FAQ
+description: Frequently asked questions for partners preparing for the AI Platform on Microsoft Azure Specialization audit.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">
+  For program-level questions outside this engagement guide, contact the Azure Partner Specializations team at [AzureAS@microsoft.com](mailto:AzureAS@microsoft.com) or open a Partner Center support ticket with the Frontline team.
+</Aside>
+
+## Versions and timing
+
+### Which checklist version will my audit use?
+
+The version **in force on your audit date**, not your application date. V1.8.1 is active Jan 1 – Jun 30, 2026. V1.9 is in partner preview. Confirm in Partner Center before the audit.
+
+### How long does the audit take?
+
+4 hours for Module B only, 8 hours for Module A + B combined. Well-prepared partners complete the full engagement (prep → audit → result) in 6–8 weeks. Unprepared partners typically take 12–16 weeks because of evidence-collection delays.
+
+### Once I apply, how long do I have to complete the audit?
+
+**30 calendar days** from approval. Plan SMEs, holidays, and evidence readiness before submitting the application.
+
+---
+
+## Module A specifics
+
+### Can I waiver out of Module A?
+
+Yes, if you have a **Module A + B Pass within the last 2 years** from any Azure specialization audit, or an **AEMSP V1.9+ Module 3.A Pass within the last year**. Email `AzureAS@microsoft.com` to confirm waiver eligibility.
+
+### How many customer projects does Module A require?
+
+**Two (2) unique customer projects** per Module A control, completed within the last 12 months.
+
+### Do I have to use Bicep, Terraform, *and* ARM templates for A.3.1?
+
+No — pick **one** of Bicep, Terraform, or ARM. The V1.8.1 update explicitly clarified that partners are not required to demonstrate all three simultaneously. You may also use the Azure Landing Zone Accelerator.
+
+### What is the FinOps Review and is it required?
+
+The FinOps Review is one of two required assessments for A.1.1 (alongside the Cloud Adoption Strategy Evaluator / CASE). It is required for **all** Azure specializations.
+
+### Is the TAGA assessment still required for Module A?
+
+**No.** TAGA was removed from Module A in the Dec 1, 2025 refresh. TAGA is still required under **B.A.3.2 (Plan for Skilling)** in Module A for AI Platform & AI Applications partners, and the GenAI Readiness Assessment is now optional (per the Feb 24, 2026 update).
+
+---
+
+## Module B specifics
+
+### How many customers do Module B controls require?
+
+**Three (3) unique customer projects** completed within the last 12 months for most Module B controls. Exceptions:
+
+- **B.2.3 (PoC/Pilot)** — 1 customer with a completed PoC/pilot
+- **B.2.2 (Well-Architected Review)** — 3 *workloads* using Azure AI services (the workloads may belong to fewer customers)
+
+### Are greenfield projects accepted?
+
+**Yes.** Greenfield projects are explicitly accepted for AI Platform Module B controls (1.1, 2.1, 2.3, 3.1, 4.1, 4.2) as long as the control evidence is fully demonstrated.
+
+### Is Azure AI Foundry mandatory?
+
+**Yes for B.3.1 (Deployment).** Per the V1.7 update (June 10, 2025), deployment evidence must include Azure AI Foundry (with components such as Azure OpenAI Service and Agent Service).
+
+### What counts as a "completed project"?
+
+A project that has **gone live in production** *and* has documented **customer sign-off or acceptance**. Design-only or in-progress work does not qualify.
+
+### Can a PoC count as a completed project?
+
+Generally **no**. PoCs are explicitly accepted as evidence only for B.2.3 (the PoC/Pilot control) where they must have documented completion. For other controls, a PoC counts only if the specific checklist control says so.
+
+### My PoC took longer than 12 months — is that disqualifying?
+
+Not automatically. Communicate the timeline to the auditor with proof and a logical reason for the extended timeframe.
+
+### Do I need to read the Responsible AI Standard V2?
+
+**Yes.** B.2.1 (Solution Design) requires partner acknowledgement of having read the [RAI Standard V2](https://aka.ms/RAIStandardPDF), plus a completed Customer Impact Assessment using the [Impact Assessment Template](https://aka.ms/RAIImpactAssessmentTemplate).
+
+### Two Well-Architected pillars — which ones should I pick for B.2.2?
+
+Any two pillars that apply to the AI workload. The most defensible pairing for an AI workload is **Reliability + Operational Excellence** or **Security + Performance Efficiency**. The Azure WAR tool now includes an AI workload assessment — prefer it where available.
+
+---
+
+## Evidence and customers
+
+### Can I reuse the same customer across multiple controls?
+
+**Yes.** The same customer may be reused across Module A and Module B controls if every control's requirements are independently satisfied by that customer's evidence.
+
+### Are AI Solution Plays still part of the checklist?
+
+**No.** Per the Feb 24, 2026 update, AI Solution Play Alignment was removed from B.1.1. AI Solution Play artefacts may still be submitted as supporting evidence under accepted documentation if useful.
+
+### What about AI COE outputs and GenAI Readiness Assessment?
+
+Both are **optional supporting evidence** in V1.8.1 (changed from required in earlier versions). Include them if available, but they are not required to pass.
+
+### My evidence contains customer PII or IP — what do I do?
+
+**Sanitise before submission.** Replace customer names with `Customer A`, `Customer B`, `Customer C`. Redact PII. Strip secrets from any pipeline / config artefacts. Security-scan exports (A.3.3) must be free of PII *and* customer IP, timestamped, and traceable to specific pipeline runs.
+
+---
+
+## Gap Review and outcomes
+
+### What happens if I fail items during the audit?
+
+You enter the **Gap Review** path. Within 2 business days you receive a Gap Report listing Open Action Items; you acknowledge within 2 business days; you complete a Gap Review meeting (≤ 1 hour) within 15 calendar days; if all items are resolved, you Pass.
+
+### What if I still fail after the Gap Review?
+
+You receive a No Pass and must **restart the application process** to re-attempt.
+
+### What does "No Pass" mean in Partner Center?
+
+A No Pass result (including withdrawals) resets within one week to "Not Enrolled," at which point you can reapply.
+
+---
+
+## Engagement Agent
+
+### How do I use the Engagement Agent?
+
+Go to `github.com/copilot`, select **Engagement Agent** from the agent dropdown, and ask anything about your engagement. It reads this repository (control docs + open Issues) to give specific next-step guidance. The agent profile is in [`.github/agents/engagement-agent.agent.md`](https://github.com/YOUR_ORG/YOUR_REPO/blob/main/.github/agents/engagement-agent.agent.md) — customise it for your team if needed.
+
+### Can I assign the agent to an issue?
+
+Yes — assign it on GitHub. It will read the control checklist, search the docs, and prescribe the next action.

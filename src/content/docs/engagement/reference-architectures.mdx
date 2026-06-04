@@ -1,0 +1,180 @@
+---
+title: "Engagement – Reference Architectures"
+description: Catalogue of reference architectures for AI Platform on Azure engagements (AML landing zone, Foundry topology, MLOps pipeline, fine-tuning, RAG, RAI evaluation).
+sidebar:
+  label: Reference Architectures
+  order: 6
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+## When to use this
+
+Pick a reference architecture **before drafting the HLD**. Each architecture
+below is opinionated, production-ready, and traces directly to the audit
+controls it satisfies.
+
+<Aside type="note">
+  Diagrams are TODO placeholders in this template. Add the SVG/Mermaid asset
+  alongside this page and link to it when you draw it for a real engagement.
+</Aside>
+
+## Catalogue
+
+<CardGrid>
+  <Card title="AML Landing Zone" icon="puzzle">
+    Azure ML workspace with managed VNet, private endpoints, CMK, hub/spoke
+    integration, and federated CI/CD identity.
+  </Card>
+  <Card title="Azure AI Foundry Topology" icon="puzzle">
+    Hub + project model with secured outbound, BYO VNet, content safety, and
+    evaluation pipelines wired in from day 0.
+  </Card>
+  <Card title="MLOps Reference Pipeline" icon="setting">
+    End-to-end GitHub Actions / Azure DevOps pipeline using AML CLI v2:
+    data → train → register → evaluate → deploy → monitor.
+  </Card>
+  <Card title="Fine-Tuning Azure OpenAI" icon="rocket">
+    Data prep → fine-tune → eval → deploy → A/B vs base model. Includes PTU vs
+    standard decision flow.
+  </Card>
+  <Card title="Platform-Level RAG" icon="document">
+    Foundry + AI Search + indexing pipeline as a *platform service* other apps
+    consume. Cross-link to the *AI Apps* specialization for the application side.
+  </Card>
+  <Card title="Responsible AI Evaluation Pipeline" icon="approve-check">
+    Foundry evaluations + RAI dashboard + content safety; runs in CI before
+    every promotion gate.
+  </Card>
+</CardGrid>
+
+## 1. AML Landing Zone
+
+**Components**: AML workspace, Storage (ADLS Gen2), ACR, Key Vault, App
+Insights, Log Analytics, managed VNet, Bastion (for jumpbox debug),
+hub-spoke VNet peering, private DNS zones, customer-managed keys.
+
+**Why this baseline**: satisfies [A.2.1](../../module-a/2-1-security-governance-tooling/)
+(security & governance tooling), [A.3.1](../../module-a/3-1-repeatable-deployment/)
+(repeatable deployment via Bicep/Terraform/ALZ), [B.3.1](../../module-b/3-1-deployment/)
+(production deployment).
+
+**Source**: deploy from the [Azure ML enterprise reference architecture](https://learn.microsoft.com/azure/architecture/ai-ml/architecture/baseline-azureml-architecture)
+adapted to ALZ.
+
+**TODO**: insert SVG diagram `aml-landing-zone.svg` here.
+
+## 2. Azure AI Foundry Topology
+
+**Components**: Foundry hub, one or more projects per environment, model
+catalog access policy, content safety, evaluations connection, managed VNet,
+private endpoints to storage / Key Vault / search.
+
+**Why this baseline**: **mandatory for [B.3.1](../../module-b/3-1-deployment/)**
+(production deployment must include Azure AI Foundry under V1.8.1) and the
+default home for agent-based use cases.
+
+**TODO**: insert SVG diagram `foundry-topology.svg`.
+
+## 3. MLOps Reference Pipeline
+
+**Stages**:
+
+1. **Data**: trigger on new data in ADLS / Fabric → validation → feature
+   engineering → versioned snapshot.
+2. **Train**: containerised job on AML compute → MLflow tracking → artefacts
+   to registry.
+3. **Register**: model registered with model card + lineage to data version
+   + git commit.
+4. **Evaluate**: Foundry evaluation suite + custom metrics; promotion blocked
+   if thresholds not met.
+5. **Deploy**: managed online endpoint or batch endpoint via blue/green
+   strategy.
+6. **Monitor**: data drift, model drift, prediction quality, business KPI,
+   cost-per-call.
+7. **Retrain trigger**: cadence + drift threshold; reopens the pipeline at
+   stage 2.
+
+**CI**: GitHub Actions (preferred) or Azure DevOps. Federated credentials
+(OIDC) to Azure; no long-lived secrets.
+
+**Why this baseline**: directly satisfies [A.3.3](../../module-a/3-3-operations-management-tooling/)
+(operations tooling), [B.4.1](../../module-b/4-1-service-validation-and-testing/)
+(validation), and provides the audit-traceable promotion gates expected at
+[B.3.1](../../module-b/3-1-deployment/).
+
+**TODO**: insert SVG diagram `mlops-pipeline.svg`.
+
+### Skeleton AML CLI v2 job (excerpt)
+
+```yaml
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: train-eval-register
+jobs:
+  train:
+    type: command
+    component: file:./components/train.yml
+    inputs:
+      data: { type: uri_folder, path: azureml://datastores/ds/paths/curated/ }
+  evaluate:
+    type: command
+    component: file:./components/evaluate.yml
+    inputs:
+      model: ${{ parent.jobs.train.outputs.model }}
+  register:
+    type: command
+    component: file:./components/register.yml
+    inputs:
+      model: ${{ parent.jobs.train.outputs.model }}
+      metrics: ${{ parent.jobs.evaluate.outputs.metrics }}
+```
+
+## 4. Fine-Tuning Azure OpenAI
+
+**Stages**: dataset curation → fine-tune job → eval against base model →
+deployment (standard or PTU) → A/B test in production → promotion or
+rollback.
+
+**Decision flow**:
+
+- Fine-tune only if base + prompt engineering + RAG + few-shot **cannot**
+  meet the quality bar — fine-tuning is the last lever.
+- PTU only if sustained traffic justifies the commitment; standard otherwise.
+
+**TODO**: insert SVG diagram `fine-tuning.svg`.
+
+## 5. Platform-Level RAG
+
+**Components**: AI Search (vector + hybrid + semantic ranker), indexing
+pipeline (ADLS source → chunking → embedding → upsert), Foundry projects
+consuming the index, observability for retrieval quality.
+
+**Why this baseline**: provides a *platform service* that any app can consume.
+The application-level patterns (chat UI, citations, evaluation harness) live
+in the sister **AI Apps** specialization repo.
+
+**TODO**: insert SVG diagram `rag-platform.svg`.
+
+## 6. Responsible AI Evaluation Pipeline
+
+**Components**: Foundry evaluations (groundedness, relevance, similarity,
+safety, custom), RAI dashboard (interpretability, fairness, error analysis),
+content safety (prompt + completion), automated evaluation in CI before
+every promotion gate.
+
+**Why this baseline**: satisfies the RAI requirements of
+[B.2.1](../../module-b/2-1-solution-design/) (RAI Standard V2 review + Impact
+Assessment) and produces the RAI scorecard required at
+[B.4.2](../../module-b/4-2-post-deployment-documentation/).
+
+**TODO**: insert SVG diagram `rai-pipeline.svg`.
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Built a new reference architecture (e.g. multi-region active-active inference,
+  agentic workflow, vertical-specific pattern)? Add a new card and section
+  above and PR. Tag `reference-architecture`, `innersource`. Include the
+  diagram source (drawio / excalidraw / mermaid).
+</Aside>

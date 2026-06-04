@@ -1,0 +1,83 @@
+---
+title: "A.2.2 – Well-Architected Workloads"
+description: Evidence requirements for control A.2.2 – designing well-architected workloads and completing the Well-Architected Review pre-deployment.
+sidebar:
+  label: "2.2 Well-Architected Workloads"
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies that you **design workloads that are well-architected and prepared for production**, and that you used **Azure Architecture Center reference architectures** plus completed a **Well-Architected Review** for workloads **about to be deployed**, for two (2) unique customer projects within the last twelve (12) months.
+
+**Typical questions:**
+- Which Architecture Center reference architecture did you align this design to?
+- Show us the completed Well-Architected Review for this customer — what was its timing relative to deployment?
+- How did the WAR findings influence the final design before go-live?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Reference architecture alignment** — identified Architecture Center reference architecture used | PDF, link snapshot | ⬜ |
+| 2 | **Well-Architected Review output** (one assessment) completed for the workload | PDF | ⬜ |
+| 3 | Evidence that the WAR was completed **before deployment** (timestamp / project plan reference) | PDF / dated screenshot | ⬜ |
+| 4 | Solution architecture document showing how WAR findings shaped the production design | PDF, Visio | ⬜ |
+| 5 | Repeat all of the above for a **second unique customer** | — | ⬜ |
+
+<Aside type="tip">
+  The WAR must be **pre-deployment** for this control. A post-deployment WAR is what B.4.1 asks for; do not reuse the same WAR for both controls unless it independently satisfies each control's timing requirement.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Reference Architecture from Architecture Center
+
+Identify the specific [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/) pattern your design aligned to (e.g., AI/ML pattern, RAG pattern, enterprise scale ALZ). Capture:
+- Link to the reference architecture
+- Annotated diagram showing alignment + intentional deviations
+- Customer-specific architecture diagram derived from the reference
+
+### Well-Architected Review (pre-deployment)
+
+Complete the [Well-Architected Review](https://learn.microsoft.com/assessments/azure-architecture-review/) for the planned workload **before go-live**. Export results showing:
+- Customer's name on the assessment
+- Workload assessed
+- Score per pillar (Reliability, Security, Cost, Operational Excellence, Performance Efficiency)
+- Recommendations
+
+### Timing evidence
+
+Provide artefacts proving the WAR predates go-live: project plan with both dates, dated WAR export, customer sign-off referencing the WAR.
+
+### Design influence
+
+Show that the WAR mattered: list recommendations that were actioned and how the production design changed.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer 1 — Reference architecture mapping | | ⬜ Not started | | |
+| Customer 1 — Well-Architected Review (pre-deployment) | | ⬜ Not started | | |
+| Customer 1 — Architecture document | | ⬜ Not started | | |
+| Customer 2 — Reference architecture mapping | | ⬜ Not started | | |
+| Customer 2 — Well-Architected Review (pre-deployment) | | ⬜ Not started | | |
+| Customer 2 — Architecture document | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **WAR run post-deployment:** Disqualifies this control. The WAR must be pre-deployment for A.2.2 — post-deployment WAR belongs to B.4.1.
+- **No reference architecture identified:** Auditor expects an explicit mapping to a CAF / Architecture Center pattern.
+- **WAR shows generic scores with no customer name:** Re-run with the customer named on the assessment.
+- **Recommendations identified but no design change:** Auditor probes for "what changed because of the WAR" — provide before/after evidence or note explicitly which recommendations were accepted, deferred, or risk-accepted.

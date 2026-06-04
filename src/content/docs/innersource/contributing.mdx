@@ -1,0 +1,95 @@
+---
+title: "Innersource – Contributing"
+description: How to contribute back to the AI Platform on Azure Specialization repo as an internal practitioner.
+sidebar:
+  label: Contributing
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## Why contribute back?
+
+This repository is the **shared productised offering** for the AI Platform on
+Microsoft Azure specialization. Every consultant who runs an engagement is
+also expected to contribute back:
+
+- **Lessons learned** — something that broke (or worked unusually well) on
+  your engagement.
+- **Template improvements** — a section the customer kept asking about, or one
+  they always skipped.
+- **New reference architectures** — vertical-specific patterns,
+  multi-region active-active, agentic workflows, etc.
+- **Audit-evidence improvements** — gaps your audit revealed, or new
+  Microsoft guidance you needed to incorporate.
+
+The faster these flow back, the faster the *next* engagement is profitable.
+
+## What to contribute
+
+| Type | Where it lives | Issue label | Typical reviewer |
+|---|---|---|---|
+| Lesson learned | New issue using the `lesson-learned` form | `lesson-learned` | Practice lead |
+| Engagement playbook tweak | `src/content/docs/engagement/...` | `engagement-playbook` | Practice lead |
+| Innersource template tweak | `src/content/docs/innersource/...` | `template` | Community manager |
+| New / changed reference architecture | `src/content/docs/engagement/reference-architectures.mdx` + diagram source | `reference-architecture` | Architect TL |
+| Audit control content | `src/content/docs/module-a/` or `module-b/` | `audit-evidence` | Audit owner |
+| MDX rendering rules | `.github/memories/mdx-content.md` | `innersource` | Community manager |
+
+## Branch & PR conventions
+
+- Branch naming: `feat/<short>` (new content), `fix/<short>` (correction),
+  `lesson/<short>` (lessons learned).
+- One PR per logical change. Small is easier to review than perfect.
+- Follow the [PR template](https://github.com/) — it asks you to link the
+  improvement to the engagement phase **and** the control or template it maps
+  back to.
+- **Build must pass** (`npm run build`) — the CI workflow runs Astro build on
+  every PR.
+
+## Review SLA
+
+- **3 business days** for first review on PRs tagged `engagement-playbook`,
+  `template`, `lesson-learned`.
+- **5 business days** for first review on PRs tagged `reference-architecture`
+  (deeper review needed).
+- **1 business day** for first review on `audit-evidence` PRs filed close to
+  an audit cycle (March-June).
+
+If your PR misses the SLA, ping the practice lead listed in `CODEOWNERS`.
+
+## Content lifecycle
+
+All content moves through:
+
+```
+Draft → Reviewed → Endorsed → Deprecated
+```
+
+See [Content Governance](../content-governance/) for what each state means and
+who can move content between states.
+
+## Step-by-step: first contribution
+
+<Steps>
+1. **Open an issue** describing the change first — use the appropriate form
+   (`control-improvement`, `template-improvement`, or `lesson-learned`).
+2. **Branch** from `main` using the naming above.
+3. **Make the change** — follow `.github/memories/mdx-content.md` MDX rules
+   (escape `<`, no dots in filenames, use status icons).
+4. **Run `npm run build`** locally; fix any MDX errors before pushing.
+5. **Open the PR** and link the issue. Fill the PR template completely.
+6. **Request review** from a CODEOWNER for the path you changed.
+7. **After merge** — the GitHub Pages deploy runs automatically.
+</Steps>
+
+## Code of conduct
+
+This repository follows the standard partner organisation code of conduct.
+Be specific, be kind, prefer questions over assertions when reviewing.
+
+<Aside type="tip">
+  The fastest contributions are *narrow*. A 10-line PR that fixes a recurring
+  customer question beats a 1000-line PR that "rewrites everything to be
+  better".
+</Aside>

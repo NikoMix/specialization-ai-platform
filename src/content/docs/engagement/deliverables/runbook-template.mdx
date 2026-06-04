@@ -1,0 +1,158 @@
+---
+title: "Deliverable Template – Operations Runbook"
+description: Runbook template covering AI Platform on Azure operational scenarios — endpoint health, retraining, rollback, drift, GPU quota, PTU exhaustion.
+sidebar:
+  label: Runbook Template
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+Drafted during **production rollout**, finalised at **hypercare entry**, and
+**handed to the customer's operations team** at engagement close. The runbook
+is the on-call document.
+
+## Template structure
+
+### 1. Document control + audience
+
+Audience: customer on-call engineers. Tone: prescriptive, no prior context
+assumed.
+
+### 2. Architecture cheat-sheet
+
+One-page diagram + table of every component the on-call engineer might touch.
+
+### 3. Access & escalation
+
+- How to get into the subscription (PIM activation steps).
+- Escalation tree: L1 → L2 (platform team) → L3 (vendor / Microsoft support).
+- Microsoft support plan ID + how to file an Azure ticket.
+
+### 4. Standard operations
+
+For each: **trigger** → **steps** → **verification** → **escalation if**.
+
+#### 4.1 Endpoint health degradation
+
+<Steps>
+1. Confirm alert in App Insights — note endpoint name, p95 latency,
+   error rate.
+2. Check **Azure Status** for the region.
+3. Run the endpoint smoke test query (KQL provided below).
+4. If error rate &gt; 5% for 5 min → initiate **traffic shift to blue** (if
+   green is degraded) via:
+   ```bash
+   az ml online-endpoint update --name {endpoint} --traffic "blue=100 green=0"
+   ```
+5. Open incident ticket if not auto-created.
+6. Page L2 if customer-facing SLO at risk.
+</Steps>
+
+#### 4.2 Retraining trigger fired
+
+<Steps>
+1. Locate the pipeline run in GitHub Actions / Azure DevOps.
+2. Confirm the trigger reason (cadence / drift / business event).
+3. Watch the evaluation stage — if metrics regress vs the production
+   model, the promotion gate blocks. **Do not override.**
+4. If promotion blocked: open an issue tagged `model-quality`, page the data
+   science team.
+5. If promotion passes: confirm the deployment stage performs blue/green and
+   monitor the first 30 min of green traffic.
+</Steps>
+
+#### 4.3 Model rollback
+
+<Steps>
+1. Identify the last known-good model version in the registry.
+2. Update the endpoint to point to that version, shift traffic to it:
+   ```bash
+   az ml online-deployment update --endpoint-name {endpoint} \
+     --name blue --model azureml:{model_name}:{good_version}
+   az ml online-endpoint update --name {endpoint} --traffic "blue=100 green=0"
+   ```
+3. Verify p95 latency + error rate recover.
+4. Open a post-incident review issue.
+</Steps>
+
+#### 4.4 Data drift detected
+
+<Steps>
+1. Open the drift dashboard; identify which feature(s) drifted and by how
+   much.
+2. Check upstream data source for an obvious schema or distribution change.
+3. If drift is upstream change → engage data engineering, do **not** trigger
+   retraining yet.
+4. If drift is real-world shift → trigger retraining via the manual workflow
+   dispatch.
+5. Watch the evaluation stage; promotion gate decides next step.
+</Steps>
+
+#### 4.5 GPU quota exhaustion
+
+<Steps>
+1. Identify which SKU is exhausted (error message in pipeline run).
+2. Check current quota: Azure Portal → Subscriptions → Usage + quotas → ML.
+3. Request quota increase via the portal (link in cheat-sheet).
+4. **Immediate mitigation**: fail over to an alternate region with capacity,
+   or downsize the SKU if the job tolerates it.
+</Steps>
+
+#### 4.6 PTU exhaustion / throttling
+
+<Steps>
+1. Confirm in App Insights that 429s correlate to PTU exhaustion (response
+   header `x-ratelimit-remaining-tokens` near 0).
+2. Activate **standard tier fallback** if configured (the SDK / app layer
+   should already retry against standard).
+3. If sustained: page L2 to evaluate PTU resize.
+4. File an Azure support ticket if PTU sizing appears wrong vs profile.
+</Steps>
+
+#### 4.7 Foundry evaluation failure on promotion gate
+
+<Steps>
+1. Open the evaluation report in Foundry.
+2. Identify which metric failed (groundedness, safety, custom).
+3. **Do not override** the gate. Page the data science team and open an issue
+   tagged `model-quality`.
+4. The previous model continues serving traffic until a new candidate passes.
+</Steps>
+
+### 5. Incident classification
+
+| Severity | Definition | Response SLO |
+|---|---|---|
+| Sev 1 | Customer-facing endpoint down, SLO at risk now | 15 min ack, 1h mitigate |
+| Sev 2 | Model quality degraded, business impact within hours | 1h ack, 4h mitigate |
+| Sev 3 | Pipeline failure, no customer impact yet | 1 business day |
+| Sev 4 | Cosmetic / docs | 1 week |
+
+Include **model-quality** as a first-class incident class — not all incidents
+are availability incidents.
+
+### 6. Routine maintenance
+
+- Weekly: drift dashboard review.
+- Monthly: cost review + FinOps tagging audit.
+- Quarterly: DR drill (re-deploy LZ from IaC in a clean subscription).
+- Quarterly: RAI scorecard review.
+
+### 7. Reference: KQL queries
+
+Embed the queries used by alerts.
+
+### 8. Reference: useful commands
+
+- `az ml ...` cheat-sheet.
+- `gh workflow run ...` for manual pipeline triggers.
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Hit a scenario this runbook didn't cover? Add it as a new `### 4.x` entry
+  and PR. Tag `template`, `lesson-learned`.
+</Aside>

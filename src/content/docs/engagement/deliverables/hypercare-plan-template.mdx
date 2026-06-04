@@ -1,0 +1,129 @@
+---
+title: "Deliverable Template – Hypercare Plan"
+description: 4-week hypercare plan template for AI Platform engagements — SLO tracking, incident response, retraining cadence, exit criteria.
+sidebar:
+  label: Hypercare Plan Template
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## When to use this
+
+Drafted during **production rollout**, signed off at **rollout completion**,
+executed across the **4 weeks immediately after go-live**. Hypercare is the
+last paid week of the engagement.
+
+## Why 4 weeks (not 2, not 6)
+
+- 2 weeks doesn't capture a full retraining cycle for most cadences.
+- 6 weeks turns into managed service by default — separate commercial contract.
+- 4 weeks gives one full monitoring + drift review pass and one retraining
+  trigger if cadence is weekly or event-based.
+
+## Template structure
+
+### 1. Scope & exit criteria
+
+State precisely:
+
+- Which endpoints are in hypercare scope.
+- Which pipelines are in scope.
+- Which roles from the engagement team are available at what coverage.
+- The **exit criteria**: every checkbox in the *Hypercare* section of the
+  [Definition of Done](../../definition-of-done/) is `✅`.
+
+### 2. Coverage model
+
+| Week | Engagement team coverage | Customer team coverage | On-call |
+|---|---|---|---|
+| 1 | Primary on-call + full SME bench | Shadow only | Engagement |
+| 2 | Primary on-call + SME bench | Reverse-shadow | Engagement |
+| 3 | Secondary on-call + SME on-demand | Primary on-call | Customer |
+| 4 | SME on-demand only | Primary + secondary on-call | Customer |
+
+### 3. Weekly cadence
+
+Every week:
+
+- **Mon**: weekly hypercare standup (30 min) — review last week metrics, plan
+  this week.
+- **Wed**: drift dashboard review + cost review.
+- **Fri**: weekly hypercare report (template below) sent to sponsor.
+
+### 4. Weekly hypercare report template
+
+```markdown
+# Hypercare Week {N} — {date range}
+
+## SLO
+- Endpoint A: target {X}, actual {Y}, status ✅/🟡/❌
+- Endpoint B: ...
+
+## Incidents
+| Sev | Title | Date | Resolution | Owner |
+
+## Model quality
+- Drift: {summary}
+- Retraining triggered: {yes/no, reason, outcome}
+
+## Cost
+- Spend this week: {actual} vs budget {target} — variance {%}
+
+## Open items
+- ...
+
+## Risks for week {N+1}
+- ...
+
+## Sign-off
+- Engagement lead: {name}
+- Customer ops lead: {name}
+```
+
+### 5. Incident response
+
+- Use the runbook's incident classification + SLOs.
+- All Sev 1 + Sev 2 incidents during hypercare get a written post-incident
+  review filed in the engagement folder.
+
+### 6. Retraining cadence during hypercare
+
+- Document the **first** scheduled retraining inside the hypercare window.
+- Engagement team supports the run; customer team observes (Week 1) or
+  executes (Week 3-4).
+
+### 7. Change freeze
+
+Recommend (negotiate with customer):
+
+- No new use cases onboarded during hypercare.
+- No major IaC changes unless to remediate an incident.
+- Hot-fix path documented for genuine emergencies.
+
+### 8. Exit review
+
+<Steps>
+1. **Day -3 of hypercare**: pre-exit review using the
+   [Definition of Done](../../definition-of-done/) checklist. Identify any
+   ⬜/🟡 items.
+2. **Day -1**: agree path for each remaining item (close / waiver / extend).
+3. **Day 0**: exit meeting with customer sponsor. Sign and archive checklist.
+4. **Day 0**: handover all engagement artefacts (recordings, runbook,
+   assessments, decision log, evidence pack copies).
+5. **Day +7**: optional post-engagement check-in.
+</Steps>
+
+<Aside type="caution">
+  If more than 3 Definition-of-Done items remain `⬜` on Day -3, propose
+  extending hypercare by 1-2 weeks (paid). Walking away with material gaps
+  is the most common cause of post-engagement escalations.
+</Aside>
+
+## Reuse & contribute back
+
+<Aside type="tip">
+  Hypercare patterns evolve with each engagement. Add observations to a
+  `lesson-learned` issue and PR template improvements with tag `template`,
+  `innersource`.
+</Aside>

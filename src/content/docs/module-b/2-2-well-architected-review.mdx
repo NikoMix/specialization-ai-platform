@@ -1,0 +1,87 @@
+---
+title: "B.2.2 – Azure Well-Architected Review of AI Workloads"
+description: Evidence requirements for control B.2.2 – Well-Architected Review (or AI Assessment) for three AI workloads, two pillars each.
+sidebar:
+  label: "2.2 Well-Architected Review"
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## What the Auditor Checks
+
+The auditor verifies you have used the **Azure Well-Architected Review** or the **Azure Well-Architected Assessment for AI workload**, completing **two pillars** that apply, for **three (3) workloads using Azure AI services** within the last twelve (12) months. The customer's name must be indicated on the assessment.
+
+**Typical questions:**
+- Show us the two pillar exports for each of these three workloads.
+- Which pillars did you select and why?
+- How did the WAR / AI Assessment recommendations influence the workload?
+
+---
+
+## Required Evidence Checklist
+
+For each of **three (3) AI workloads** (these may belong to fewer than three customers — the count is workload-based):
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **WAR or AI Assessment export** with the customer's name | PDF | ⬜ |
+| 2 | **Pillar output 1** — completed pillar with recommendations | PDF | ⬜ |
+| 3 | **Pillar output 2** — completed pillar with recommendations | PDF | ⬜ |
+| 4 | Confirmation the workload **uses Azure AI services** | Architecture diagram, PDF | ⬜ |
+| 5 | Completion within the **last 12 months** verifiable | Dated PDF | ⬜ |
+
+<Aside type="tip">
+  Per the V1.7 update (June 10, 2025), the **AI Assessment workload** in the Well-Architected tool can now be used to demonstrate evidence. Prefer the AI Assessment for AI-specific workloads as it surfaces AI-relevant pillar guidance.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Which assessment to use
+
+| Workload type | Recommended assessment |
+|---|---|
+| Generic AI app on Azure | Azure Well-Architected Review |
+| AI workload (RAG, agents, fine-tuning pipeline) | [Azure Well-Architected AI workload Assessment](https://learn.microsoft.com/assessments/) |
+
+### Which pillars to pick
+
+Pick the **two pillars** most relevant to the workload. Defensible AI-workload pairings:
+
+| Pairing | When to choose |
+|---|---|
+| **Reliability + Operational Excellence** | Production AI services with SLA |
+| **Security + Performance Efficiency** | RAG / agents with sensitive data + latency requirements |
+| **Cost + Performance Efficiency** | Token-heavy GPT workloads with budget pressure |
+
+State the rationale in the workload narrative.
+
+### Customer name on assessment
+
+Re-run the assessment in the customer's tenant (or note the customer name in the partner-run assessment) so the export carries the customer's identity.
+
+### Workload count vs. customer count
+
+This control is **workload-based** (3 workloads). Two workloads can come from the same customer if they are clearly distinct workloads (e.g., one RAG chat app and one document-summarisation pipeline). All three workloads must use **Azure AI services**.
+
+---
+
+## Evidence Status
+
+| Evidence Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Workload 1 — WAR / AI Assessment + 2 pillars | | ⬜ Not started | | |
+| Workload 2 — WAR / AI Assessment + 2 pillars | | ⬜ Not started | | |
+| Workload 3 — WAR / AI Assessment + 2 pillars | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Only one pillar per workload:** Two pillars required — minimum.
+- **Customer name missing from assessment export:** Re-run or annotate carefully.
+- **All three workloads from the same workload type:** Acceptable but auditor may probe diversity; defensible if all three are distinct deployments.
+- **WAR completed pre-deployment:** That's A.2.2. This control allows either timing but must show the customer's Azure AI workload was assessed.
+- **Generic WAR with no AI-specific pillar focus:** Prefer the AI Assessment workload for AI deployments.
